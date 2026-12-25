@@ -5,1033 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Michael Alden Gomez A — Portfolio</title>
 
+<meta name="description" content="Michael Alden Gomez A — Information Technology undergraduate, data science and full stack development portfolio.">
+<meta name="theme-color" content="#080a18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mag-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
 <style>
-  *, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  :root {
-    --navy: #1a1a2e;
-    --navy-light: #2a2a45;
-    --cream: #f7f4ef;
-    --cream-dark: #ede9e1;
-    --text: #1a1a2e;
-    --muted: #6b6b7a;
-    --border: rgba(26,26,46,0.12);
-    --white: #ffffff;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 60px;
-    background: rgba(247,244,239,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy);
-    letter-spacing: 1px;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 13.5px;
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 400;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover {
-    color: var(--navy);
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 60px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute;
-    top: -80px;
-    right: -80px;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    background: var(--navy);
-    opacity: 0.05;
-    pointer-events: none;
-  }
-
-  .hero-bg2 {
-    position: absolute;
-    bottom: -60px;
-    left: 30%;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: var(--navy);
-    opacity: 0.04;
-    pointer-events: none;
-  }
-
-  .hero-content {
-    max-width: 820px;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 24px;
-  }
-
-  .hero-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2ecc8a;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    50% {
-      opacity: 0.6;
-      transform: scale(1.3);
-    }
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 7vw, 82px);
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--navy);
-    margin-bottom: 24px;
-    letter-spacing: -1px;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--muted);
-  }
-
-  .hero-desc {
-    font-size: 17px;
-    color: var(--muted);
-    max-width: 520px;
-    line-height: 1.75;
-    margin-bottom: 40px;
-    font-weight: 300;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    background: var(--navy);
-    color: var(--cream);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 6px;
-    transition: background 0.2s, transform 0.15s;
-    letter-spacing: 0.3px;
-  }
-
-  .btn-primary:hover {
-    background: var(--navy-light);
-    transform: translateY(-1px);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    background: transparent;
-    color: var(--navy);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 6px;
-    border: 1.5px solid var(--border);
-    transition: border-color 0.2s, transform 0.15s;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--navy);
-    transform: translateY(-1px);
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 64px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stat-label {
-    font-size: 12.5px;
-    color: var(--muted);
-    letter-spacing: 0.5px;
-  }
-
-  /* SECTIONS */
-  section {
-    padding: 100px 60px;
-  }
-
-  section:nth-child(even) {
-    background: var(--white);
-  }
-
-  .section-header {
-    margin-bottom: 56px;
-  }
-
-  .section-tag {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.1;
-    letter-spacing: -0.5px;
-  }
-
-  /* EDUCATION */
-  .edu-card {
-    background: var(--cream);
-    border-radius: 16px;
-    padding: 40px 44px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border: 1px solid var(--border);
-    gap: 24px;
-    transition: transform 0.2s;
-  }
-
-  .edu-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .edu-icon {
-    width: 52px;
-    height: 52px;
-    background: var(--navy);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  .edu-icon svg {
-    width: 24px;
-    height: 24px;
-    stroke: var(--cream);
-    fill: none;
-    stroke-width: 2;
-  }
-
-  .edu-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-
-  .edu-degree {
-    font-size: 15px;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 12px;
-  }
-
-  .edu-location {
-    font-size: 13px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .edu-year-badge {
-    background: var(--navy);
-    color: var(--cream);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 20px;
-    white-space: nowrap;
-    align-self: flex-start;
-  }
-
-  /* SKILLS */
-  .skills-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .skill-card {
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 30px;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .skill-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(26,26,46,0.08);
-  }
-
-  .skill-card-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--navy);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-  }
-
-  .skill-card-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--cream);
-    fill: none;
-    stroke-width: 2;
-  }
-
-  .skill-card-title {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .skill-tag {
-    font-size: 13px;
-    padding: 5px 12px;
-    border-radius: 5px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    color: var(--navy);
-    font-weight: 400;
-  }
-
-  /* INTERNSHIP */
-  .internship-card {
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 40px 44px;
-    position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .internship-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(26,26,46,0.08);
-  }
-
-  .internship-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 20px;
-  }
-
-  .internship-icon {
-    width: 52px;
-    height: 52px;
-    background: var(--navy);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  .internship-icon svg {
-    width: 24px;
-    height: 24px;
-    stroke: var(--cream);
-    fill: none;
-    stroke-width: 2;
-  }
-
-  .internship-badge {
-    background: var(--navy);
-    color: var(--cream);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 20px;
-    white-space: nowrap;
-    align-self: flex-start;
-    letter-spacing: 0.3px;
-  }
-
-  .internship-role {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-
-  .internship-company {
-    font-size: 15px;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 10px;
-  }
-
-  .internship-meta {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-
-  .internship-meta-item {
-    font-size: 13px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .internship-meta-item svg {
-    width: 13px;
-    height: 13px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-  }
-
-  .internship-desc {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.75;
-    margin-bottom: 24px;
-    font-weight: 300;
-    max-width: 720px;
-  }
-
-  .internship-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
-  }
-
-  .internship-tag {
-    font-size: 12.5px;
-    padding: 5px 13px;
-    border-radius: 5px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    color: var(--navy);
-  }
-
-
-  /* PROJECTS */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .project-card {
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .project-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(26,26,46,0.08);
-  }
-
-  .project-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    color: var(--muted);
-    opacity: 0.55;
-    margin-bottom: 18px;
-  }
-
-  .project-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 12px;
-  }
-
-  .project-description {
-    font-size: 14.5px;
-    color: var(--muted);
-    line-height: 1.75;
-    margin-bottom: 22px;
-    font-weight: 300;
-    flex-grow: 1;
-  }
-
-  .project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 24px;
-  }
-
-  .project-tech-tag {
-    font-size: 12px;
-    padding: 5px 10px;
-    border-radius: 5px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    color: var(--navy);
-  }
-
-  .project-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .project-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 15px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 12.5px;
-    font-weight: 500;
-    border: 1.5px solid var(--navy);
-    color: var(--navy);
-    background: transparent;
-    transition: background 0.15s, color 0.15s;
-  }
-
-  .project-btn:hover {
-    background: var(--navy);
-    color: var(--cream);
-  }
-
-  .project-btn svg {
-    width: 14px;
-    height: 14px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-  }
-
-  .projects-message {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-    padding: 30px;
-  }
-
-  /* CERTIFICATIONS */
-  .cert-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
-  .cert-card {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .cert-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(26,26,46,0.08);
-  }
-
-  .cert-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .cert-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1;
-    min-width: 28px;
-    opacity: 0.35;
-  }
-
-  .cert-info {
-    flex: 1;
-  }
-
-  .cert-name {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--navy);
-    margin-bottom: 6px;
-    line-height: 1.4;
-  }
-
-  .cert-org-badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 9px;
-    border-radius: 20px;
-    letter-spacing: 0.3px;
-  }
-
-  .badge-ibm {
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
-
-  .badge-coursera {
-    background: #d1fae5;
-    color: #065f46;
-  }
-
-  .badge-rf {
-    background: #fef3c7;
-    color: #92400e;
-  }
-
-  .badge-mw {
-    background: #fce7f3;
-    color: #9d174d;
-  }
-
-  .cert-view-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--navy);
-    background: var(--cream);
-    border: 1.5px solid var(--navy);
-    padding: 6px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-    width: fit-content;
-    transition: background 0.15s, color 0.15s;
-    cursor: pointer;
-  }
-
-  .cert-view-btn:hover {
-    background: var(--navy);
-    color: var(--cream);
-  }
-
-  .cert-view-btn svg {
-    width: 13px;
-    height: 13px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2.5;
-    flex-shrink: 0;
-  }
-
-  /* ACTIVITIES */
-  .activity-card {
-    display: flex;
-    gap: 28px;
-    align-items: flex-start;
-    padding: 36px 40px;
-    background: var(--cream);
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    max-width: 700px;
-    transition: transform 0.2s;
-  }
-
-  .activity-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .activity-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 52px;
-    font-weight: 700;
-    color: var(--cream-dark);
-    line-height: 1;
-    margin-top: -4px;
-  }
-
-  .activity-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 8px;
-  }
-
-  .activity-desc {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* LANGUAGES & INTERESTS */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .about-block-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-
-  .lang-tags,
-  .interest-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .lang-tag {
-    font-size: 14px;
-    padding: 8px 18px;
-    border-radius: 6px;
-    background: var(--navy);
-    color: var(--cream);
-    font-weight: 400;
-  }
-
-  .interest-tag {
-    font-size: 14px;
-    padding: 8px 18px;
-    border-radius: 6px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    color: var(--navy);
-  }
-
-  /* CONTACT */
-  .contact-section {
-    background: var(--navy) !important;
-    text-align: center;
-  }
-
-  .contact-section .section-tag {
-    color: rgba(247,244,239,0.4);
-  }
-
-  .contact-section .section-title {
-    color: var(--cream);
-  }
-
-  .contact-desc {
-    font-size: 17px;
-    color: rgba(247,244,239,0.6);
-    max-width: 480px;
-    margin: 16px auto 48px;
-    line-height: 1.7;
-    font-weight: 300;
-  }
-
-  /* CONTACT FORM */
-  .contact-form {
-    max-width: 600px;
-    margin: 0 auto 45px;
-    text-align: left;
-  }
-
-  .form-group {
-    margin-bottom: 18px;
-  }
-
-  .form-group label {
-    display: block;
-    color: var(--cream);
-    font-size: 13px;
-    margin-bottom: 7px;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(247,244,239,0.2);
-    background: rgba(247,244,239,0.08);
-    color: var(--cream);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus {
-    border-color: rgba(247,244,239,0.6);
-    background: rgba(247,244,239,0.12);
-  }
-
-  .form-group input::placeholder,
-  .form-group textarea::placeholder {
-    color: rgba(247,244,239,0.4);
-  }
-
-  .form-group textarea {
-    resize: vertical;
-    min-height: 130px;
-  }
-
-  .contact-submit {
-    border: none;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-  }
-
-  #contactStatus {
-    margin-top: 14px;
-    font-size: 14px;
-    min-height: 22px;
-  }
-
-  .contact-cards {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .contact-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 24px;
-    background: rgba(247,244,239,0.08);
-    border: 1px solid rgba(247,244,239,0.15);
-    border-radius: 10px;
-    color: var(--cream);
-    text-decoration: none;
-    font-size: 14px;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .contact-card:hover {
-    background: rgba(247,244,239,0.15);
-    transform: translateY(-2px);
-  }
-
-  .contact-card svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-  }
-
-  footer {
-    background: var(--navy);
-    border-top: 1px solid rgba(247,244,239,0.08);
-    text-align: center;
-    padding: 24px;
-    font-size: 13px;
-    color: rgba(247,244,239,0.3);
-  }
-
-  /* ANIMATIONS */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav {
-      padding: 16px 24px;
-    }
-
-    .nav-links {
-      display: none;
-    }
-
-    .hero {
-      padding: 100px 24px 60px;
-    }
-
-    section {
-      padding: 70px 24px;
-    }
-
-    .hero-stats {
-      gap: 28px;
-    }
-
-    .skills-container,
-    .cert-grid,
-    .about-grid,
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .activity-card {
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .activity-num {
-      font-size: 36px;
-    }
-
-    .edu-card {
-      flex-direction: column;
-    }
-
-    .contact-cards {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .contact-card {
-      width: 100%;
-      max-width: 350px;
-      justify-content: center;
-    }
-  }
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080a18;--text:#f4f3ff;--muted:#b3b9d2;--accent:#b5a3ff;--cyan:#67e8f9;--glass:rgba(23,25,48,.72);--glass-solid:#171a31;--line:rgba(185,188,255,.18);--nav:rgba(12,14,30,.88);--tag:rgba(151,132,255,.10);--shadow:0 18px 55px rgba(0,0,0,.2);--radius:22px;--success:#6ee7b7;--danger:#fda4af;--heading:'Space Grotesk',Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root[data-theme="light"]{color-scheme:light;--bg:#f2f3fc;--text:#181b35;--muted:#505873;--accent:#6242c0;--cyan:#087d90;--glass:rgba(255,255,255,.74);--glass-solid:#fff;--line:rgba(81,68,145,.18);--nav:rgba(250,250,255,.92);--tag:rgba(91,57,185,.075);--shadow:0 18px 55px rgba(72,56,124,.08);--success:#087548;--danger:#b91c41}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 var(--body);min-width:0;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 13% 15%,rgba(126,61,226,.19),transparent 42%),radial-gradient(ellipse at 90% 36%,rgba(8,145,178,.13),transparent 42%),radial-gradient(ellipse at 35% 90%,rgba(85,65,205,.14),transparent 45%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.13;mask-image:linear-gradient(#000,transparent 82%)}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.7}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+h1,h2,h3,p{margin:0}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}::selection{background:#7660d5;color:#fff}
+.skip-link{position:fixed;top:8px;left:12px;transform:translateY(-160%);z-index:1000;background:var(--glass-solid);padding:12px;border-radius:10px}.skip-link:focus{transform:none}
+.scroll-progress{height:3px;background:linear-gradient(90deg,#9b74ff,#2dd4df);position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;z-index:120}
+nav{position:fixed;z-index:100;top:20px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 48px));padding:10px 14px 10px 20px;display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:18px;background:var(--nav);backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+.nav-logo{font:700 24px/1 var(--heading);letter-spacing:-1.5px;white-space:nowrap}.nav-logo span{color:var(--accent)}.nav-links{display:flex;align-items:center;justify-content:center;gap:4px;list-style:none;padding:0;margin:0 auto}.nav-links a{display:block;white-space:nowrap;color:var(--muted);font-size:12px;font-weight:550;padding:9px 9px;border-radius:9px;transition:color .2s,background .2s}.nav-links a:hover,.nav-links a[aria-current="location"]{color:var(--text);background:var(--tag)}.nav-links li:last-child a{border:1px solid var(--line);color:var(--accent)}.nav-actions{display:flex;gap:8px}.icon-button{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--tag);color:var(--text);flex:none}.icon-button:hover{border-color:var(--accent)}.menu-toggle{display:none}
+main{width:min(1180px,calc(100% - 64px));margin:0 auto}main>section:not(.hero){padding:66px 0;scroll-margin-top:8px}
+.hero{min-height: min(850px,100svh);display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;gap:42px;padding:140px 0 72px;position:relative}
+.hero-content{z-index:2;min-width:0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--success);border:1px solid color-mix(in srgb,var(--success) 35%,transparent);background:color-mix(in srgb,var(--success) 7%,transparent);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:600;letter-spacing:.02em;margin-bottom:26px}
+.hero-dot{width:8px;height:8px;background:var(--success);border-radius:50%;box-shadow:0 0 13px var(--success);animation:pulse 3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px transparent}}
+.hero h1{font:700 clamp(49px,6.15vw,92px)/.99 var(--heading);letter-spacing:-.066em;margin-bottom:19px}.hero h1 em{font-style:normal;background:linear-gradient(110deg,var(--accent),var(--cyan));background-clip:text;color:transparent}
+.hero-role{color:var(--accent);font-weight:600;letter-spacing:.05em;font-size:clamp(12px,1.25vw,15px);margin-bottom:14px}.hero-desc{font-size:clamp(15px,1.45vw,17px);color:var(--muted);max-width:620px;line-height:1.8}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:29px 0 34px}.btn-primary,.btn-secondary,.cert-view-btn,.project-btn,.filter-btn,.retry-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;font-weight:600;font-size:13px;padding:11px 16px;border:1px solid var(--line);transition:background .2s,box-shadow .2s,transform .2s,color .2s;min-height:44px}.btn-primary{background:linear-gradient(120deg,#7951dc,#4d54d5);border-color:#a58cfb;color:white;box-shadow:0 8px 24px #7652d933}.btn-primary:hover{box-shadow:0 8px 32px #7652d966;transform:translateY(-2px)}.btn-secondary,.cert-view-btn,.project-btn,.filter-btn,.retry-button{background:var(--tag);color:var(--text)}.btn-secondary:hover,.cert-view-btn:hover,.project-btn:hover,.filter-btn:hover,.retry-button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:580px}.hero-stats>div{padding:17px 15px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(18px);min-width:0}.stat-num{font:700 clamp(24px,3vw,35px)/1.1 var(--heading);color:var(--accent);letter-spacing:-.04em}.stat-label{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.4}
+.hero-art{position:relative;align-self:center;aspect-ratio:1;display:grid;place-items:center;isolation:isolate;min-width:0;perspective:900px}.art-grid{position:absolute;inset:8%;border-radius:32px;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse,#000,transparent 73%);opacity:.8;z-index:-1}.orb-halo{position:absolute;width:85%;aspect-ratio:1;background:radial-gradient(circle,rgba(123,85,237,.30),rgba(32,181,223,.10) 48%,transparent 68%);filter:blur(18px);z-index:-1}.orb-system{position:relative;width:64%;aspect-ratio:1;display:grid;place-items:center;transform:translate(var(--orb-x,0),var(--orb-y,0));transition:transform .3s ease-out}.orb{position:relative;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 29% 23%,#e5d8ff 0%,#a38aff 9%,#7f4ae7 24%,#33378f 48%,#0c174c 65%,#106b91 76%,#7ef3ff 95%);box-shadow:inset 0 0 28px #d9e8ff55,0 0 90px #654cff55,0 0 35px #22d3ee30;overflow:hidden;animation:orb-float 7s ease-in-out infinite}.orb::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:repeating-radial-gradient(ellipse at 35% 20%,transparent 0 12px,#e5e7ff1a 13px,transparent 14px 22px);transform:rotate(-30deg);mix-blend-mode:screen}.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#fff3,transparent 38%,#02061760 73%,#67e8f940);border:1px solid #e0e7ff55}.orbit{position:absolute;width:130%;height:46%;border:1px solid #a7b6ff75;border-radius:50%;transform:rotate(-29deg);pointer-events:none;box-shadow:0 0 15px #a78bfa28}.orbit.two{transform:rotate(46deg);width:118%;height:61%;border-color:#67e8f955}.orbit.three{transform:rotate(86deg);width:105%;height:36%;border-style:dashed;opacity:.65}.orb-caption{position:absolute;bottom:5%;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 15px;border:1px solid var(--line);background:var(--glass);border-radius:14px;backdrop-filter:blur(18px);color:var(--muted);font-size:12px;box-shadow:var(--shadow)}.orb-caption b{color:var(--text);font-weight:600}.orb-caption .status-light{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan);flex:none}.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}.particle{position:absolute;left:var(--px);top:var(--py);width:var(--ps);height:var(--ps);background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent);opacity:.6;animation:drift var(--pd) ease-in-out infinite alternate;animation-delay:var(--delay)}@keyframes drift{to{opacity:.2;transform:translate(8px,-22px)}}@keyframes orb-float{50%{transform:translateY(-13px) rotate(5deg)}}
+.section-header{margin-bottom:26px}.section-tag{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-weight:650;margin-bottom:7px}.section-title{font:700 clamp(33px,4vw,49px)/1.12 var(--heading);letter-spacing:-.045em}
+.edu-card,.skill-card,.internship-card,.cert-card,.activity-card,.about-grid>div,.project-card,.contact-form,.contact-card,.projects-message{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(136,116,245,.09),transparent 68%),var(--glass);backdrop-filter:blur(17px);box-shadow:var(--shadow);padding:25px;min-width:0;transition:transform .2s,border-color .2s,box-shadow .2s;overflow-wrap:anywhere}
+.tilt:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 14px 45px #6b4fd626}.edu-card{display:flex;justify-content:space-between;align-items:center;gap:20px}.edu-name,.internship-role,.project-title,.cert-name,.activity-title,.skill-card-title,.about-block-title{font:600 21px/1.3 var(--heading);letter-spacing:-.025em;color:var(--text)}.edu-degree,.edu-location,.internship-desc,.activity-desc,.project-description,.contact-desc{color:var(--muted);margin-top:8px}.edu-location,.internship-meta-item{display:flex;align-items:center;gap:7px;font-size:13px}.edu-year-badge,.internship-badge{display:inline-flex;align-items:center;align-self:flex-start;background:var(--tag);border:1px solid var(--line);padding:7px 12px;border-radius:10px;color:var(--accent);font-size:12px;font-weight:600;white-space:nowrap}.edu-icon,.skill-card-icon,.internship-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#8b5cf62a,#06b6d419);color:var(--accent);border:1px solid var(--line);margin-bottom:16px}.edu-icon svg,.skill-card-icon svg,.internship-icon svg{width:24px;height:24px}
+.skills-container{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}.skill-card:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;min-height:230px}.skill-card:last-child{grid-column:span 2}.skill-card-title{margin-bottom:16px}.skill-tags,.internship-tags,.project-tech,.lang-tags,.interest-tags{display:flex;flex-wrap:wrap;gap:8px}.skill-tag,.internship-tag,.project-tech-tag,.lang-tag,.interest-tag{font-size:12px;font-weight:500;color:var(--text);border:1px solid var(--line);background:var(--tag);border-radius:8px;padding:6px 10px;line-height:1.4}
+#internship .timeline{position:relative;display:grid;gap:18px;padding-left:28px}.timeline::before{content:"";position:absolute;top:18px;bottom:18px;left:7px;width:2px;background:linear-gradient(var(--accent),var(--cyan))}.timeline .internship-card::before{content:"";position:absolute;top:30px;left:-29px;width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}.internship-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.internship-company{color:var(--accent);font-weight:600;margin-top:4px}.internship-meta{display:flex;flex-wrap:wrap;gap:9px 20px;color:var(--muted);margin:15px 0}.internship-desc{margin:0 0 15px}.internship-tags{margin-bottom:20px}
+.projects-grid,.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.project-card{display:flex;flex-direction:column;gap:13px}.project-visual{height:135px;border-radius:14px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 80% 15%,#158da67c,transparent 55%),linear-gradient(140deg,#271850,#18284b);border:1px solid #a78bfa44;color:#d1d7ff}.project-visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c5d3ff13 1px,transparent 1px),linear-gradient(90deg,#c5d3ff13 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(#000,transparent 75%)}.project-visual svg{width:56px;height:56px;stroke-width:1.3;filter:drop-shadow(0 0 12px #a5b4fc)}.project-featured{position:absolute;right:10px;top:10px;font-size:11px;padding:4px 8px;border:1px solid #c4b5fd55;background:#151932b8;border-radius:8px;color:#e9e5ff}.project-description{margin:0;white-space:pre-wrap;font-size:14px}.project-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:7px}.project-btn{flex:1;font-size:12px}.projects-message{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}.projects-message p{margin-bottom:12px}.project-controls{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.search-control{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:9px 12px;color:var(--muted);min-width:0;flex:1;max-width:350px}.search-control input{min-width:0;width:100%;background:transparent;border:0;color:var(--text);outline:none}.search-control:focus-within{outline:2px solid var(--cyan);outline-offset:2px}.search-control input:focus-visible{outline:none}.filter-area{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}.filter-area select{color:var(--text);background:var(--glass-solid);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:210px}.result-count{font-size:13px;color:var(--muted);margin-bottom:12px}.cert-card{display:flex;flex-direction:column;gap:22px}.cert-top{display:flex;gap:12px;align-items:flex-start}.cert-num{display:none}.cert-top::before{content:"✦";color:var(--accent);background:var(--tag);border:1px solid var(--line);width:37px;height:37px;display:grid;place-items:center;border-radius:11px;flex:none}.cert-info{min-width:0}.cert-name{font-size:18px}.cert-name em{font-style:normal;color:var(--accent)}.cert-org-badge{display:inline-block;margin-top:8px;font-size:12px;color:var(--cyan);font-weight:600}.cert-card>.cert-view-btn{margin-top:auto;align-self:flex-start}.activity-card{display:flex;gap:15px;align-items:flex-start}.activity-num{display:grid;place-items:center;background:var(--tag);border:1px solid var(--line);color:var(--accent);border-radius:12px;width:45px;height:45px;flex:none;font-weight:700}.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}.about-block-title{margin-bottom:14px}
+.contact-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:15px 35px;align-items:start}.contact-section>.section-header{grid-column:1;grid-row:1;margin:0}.contact-desc{grid-column:1;grid-row:2;margin:0 0 8px}.contact-form{grid-column:2;grid-row:1/span 4;display:grid;gap:17px}.form-group{display:grid;gap:6px}.form-group label{font-size:13px;font-weight:600;color:var(--text)}.form-group input,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--tag);color:var(--text);padding:11px 13px;resize:vertical}.form-group input::placeholder,.form-group textarea::placeholder,.search-control input::placeholder{color:var(--muted);opacity:.8}.contact-submit{width:100%}#contactStatus{font-size:13px;min-height:21px;color:var(--muted);overflow-wrap:anywhere}#contactStatus[data-state=success]{color:var(--success)}#contactStatus[data-state=error]{color:var(--danger)}.contact-cards{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:10px}.contact-card{display:flex;align-items:center;gap:9px;padding:15px;font-size:13px;min-height:56px;border-radius:13px}.contact-card:first-child{grid-column:1/-1}.contact-card svg{color:var(--accent)}.contact-card:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);width:min(1180px,calc(100% - 64px));margin:35px auto 0;padding:24px 0 36px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--accent)}
+dialog{width:min(950px,calc(100% - 30px));max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--glass-solid);color:var(--text);box-shadow:0 18px 75px #0008}dialog::backdrop{background:#080916b8;backdrop-filter:blur(7px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}.dialog-head h2{font:600 18px/1.3 var(--heading)}.dialog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.certificate-frame{width:100%;height:min(68dvh,700px);display:block;border:0;background:#ddd}.dialog-note{padding:9px 18px;color:var(--muted);font-size:12px}
+.reveal-ready .fade-in:not(.visible){opacity:0;transform:translateY(18px)}.reveal-ready .fade-in.visible{opacity:1;animation:reveal .55s backwards}.reveal-ready .fade-in:focus-within{opacity:1;transform:none}@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.hero-content{animation:reveal .8s both}
+@media(max-width:1050px){nav{gap:9px;width:calc(100% - 32px)}.nav-links a{padding:8px 6px;font-size:11px}.hero{gap:20px;min-height:740px}.projects-grid,.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-cards{grid-template-columns:1fr}}
+@media(max-width:800px){nav{top:12px;padding:9px 11px 9px 17px;justify-content:space-between}.menu-toggle{display:inline-grid}.nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--glass-solid);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);max-height:calc(100dvh - 100px);overflow:auto}.nav-links.open{display:grid;gap:4px}.nav-links a{font-size:14px;padding:10px 12px}.hero{grid-template-columns:1fr;padding:115px 0 25px;min-height:auto;gap:0}.hero-art{width:min(380px,100%);justify-self:center;margin-top:12px}.hero h1{font-size:clamp(50px,10vw,80px)}.hero-stats{max-width:100%}main{width:calc(100% - 36px)}main>section:not(.hero){padding:46px 0}.skills-container{grid-template-columns:1fr 1fr}.skill-card:first-child{grid-row:auto;min-height:0}.skill-card:last-child{grid-column:auto}.contact-section{display:flex;flex-direction:column;gap:17px}.contact-form,.contact-cards{width:100%}.contact-cards{grid-template-columns:1fr 1fr}.contact-section>.section-header{margin:0}.about-grid{grid-template-columns:1fr 1fr}footer{width:calc(100% - 36px)}}
+@media(max-width:480px){main{width:calc(100% - 30px)}.hero h1{font-size:clamp(43px,11vw,61px)}.hero-cta{gap:8px;margin:23px 0}.hero-cta a{padding:10px 12px;font-size:12px}.hero-stats{gap:7px}.hero-stats>div{padding:13px 9px}.stat-label{font-size:11px}.hero-art{width:94%;margin-top:8px}.orb-caption{bottom:3%;font-size:11px}.skills-container,.projects-grid,.cert-grid,.about-grid{grid-template-columns:1fr}.edu-card,.internship-header{flex-direction:column;align-items:flex-start}.edu-card,.skill-card,.internship-card,.cert-card,.activity-card,.about-grid>div,.project-card,.contact-form{padding:19px}.internship-badge{white-space:normal}.timeline .internship-card::before{left:-23px}#internship .timeline{padding-left:22px}.timeline::before{left:6px}.project-controls{align-items:stretch}.search-control{max-width:none;flex-basis:100%}.filter-area{width:100%;justify-content:space-between}.filter-area select{max-width:65%}.contact-cards{grid-template-columns:1fr}.dialog-head{align-items:flex-start;flex-direction:column}.dialog-head h2{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .fade-in:not(.visible){opacity:1;transform:none}.orb-system{transform:none!important}.tilt{transform:none!important}}
 </style>
 </head>
 
 <body>
+<a class="skip-link" href="#about">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">MAG</div>
+<nav aria-label="Main navigation">
+  <a class="nav-logo" href="#about" aria-label="Michael Alden Gomez, home">MAG<span>.</span></a>
 
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
-    <li><a href="#internship">Internship</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#internship">Internship</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
     <li>
@@ -1040,14 +75,18 @@
       </a>
     </li>
   </ul>
+  <div class="nav-actions">
+    <button type="button" id="themeToggle" class="icon-button" aria-label="Switch to light mode">☀</button>
+    <button type="button" id="menuToggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
 </nav>
+<main id="main">
 
 
 <!-- HERO -->
 <section class="hero" id="about">
 
-  <div class="hero-bg"></div>
-  <div class="hero-bg2"></div>
+
 
   <div class="hero-content">
 
@@ -1061,6 +100,7 @@
       <em>Gomez A</em>
     </h1>
 
+    <p class="hero-role">DATA SCIENCE · FULL STACK DEVELOPMENT</p>
     <p class="hero-desc">
       IT undergraduate at Sathyabama Institute of Science and Technology,
       passionate about data science, Python, and cloud technologies.
@@ -1069,9 +109,10 @@
     </p>
 
     <div class="hero-cta">
+      <a href="#projects" class="btn-primary">Explore my work ↗</a>
 
-      <a href="#contact" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+      <a href="#contact" class="btn-secondary">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <rect x="2" y="4" width="20" height="16" rx="2"/>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -1084,7 +125,7 @@
         target="_blank"
         class="btn-secondary"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
           <rect x="2" y="9" width="4" height="12"/>
@@ -1098,7 +139,7 @@
         target="_blank"
         class="btn-secondary"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
@@ -1128,15 +169,38 @@
     </div>
 
   </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-grid"></div><div class="orb-halo"></div><div class="particles"></div>
+    <div class="orb-system"><div class="orb"></div><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div></div>
+    <div class="orb-caption"><b>Curiosity into code.</b><span>Chennai, India</span><span class="status-light"></span></div>
+  </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects">
+
+  <div class="section-header fade-in">
+    <div class="section-tag">What I've built</div>
+    <h2 class="section-title">Projects</h2>
+  </div>
+
+  <div id="projectControls" class="project-controls" hidden>
+    <label class="search-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="projectSearch" aria-label="Search projects" placeholder="Search projects…"></label>
+    <label class="filter-area" for="technologyFilter">Technology <select id="technologyFilter"><option value="">All technologies</option></select></label>
+  </div>
+  <p id="projectCount" class="result-count" role="status" aria-live="polite"></p>
+  <div id="projectsGrid" class="projects-grid" aria-busy="true">
+    <div class="projects-message">Loading projects...</div>
+  </div>
+
+</section>
 
 <!-- EDUCATION -->
 <section id="education">
 
   <div class="section-header fade-in">
     <div class="section-tag">Background</div>
-    <div class="section-title">Education</div>
+    <h2 class="section-title">Education</h2>
   </div>
 
   <div class="edu-card fade-in">
@@ -1144,7 +208,7 @@
     <div>
 
       <div class="edu-icon">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
           <path d="M6 12v5c3 3 9 3 12 0v-5"/>
         </svg>
@@ -1159,7 +223,7 @@
       </div>
 
       <div class="edu-location">
-        <svg width="14" height="14" viewBox="0 0 24 24"
+        <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2">
           <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
           <circle cx="12" cy="10" r="3"/>
@@ -1182,7 +246,7 @@
 
   <div class="section-header fade-in">
     <div class="section-tag">What I know</div>
-    <div class="section-title">Skills</div>
+    <h2 class="section-title">Skills</h2>
   </div>
 
   <div class="skills-container">
@@ -1190,7 +254,7 @@
     <div class="skill-card fade-in">
 
       <div class="skill-card-icon">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <polyline points="16 18 22 12 16 6"/>
           <polyline points="8 6 2 12 8 18"/>
         </svg>
@@ -1212,7 +276,7 @@
     <div class="skill-card fade-in">
 
       <div class="skill-card-icon">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <rect x="2" y="3" width="20" height="14" rx="2"/>
           <path d="M8 21h8M12 17v4"/>
         </svg>
@@ -1234,7 +298,7 @@
     <div class="skill-card fade-in">
 
       <div class="skill-card-icon">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <ellipse cx="12" cy="5" rx="9" ry="3"/>
           <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
           <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
@@ -1257,7 +321,7 @@
     <div class="skill-card fade-in">
 
       <div class="skill-card-icon">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>
         </svg>
       </div>
@@ -1283,14 +347,15 @@
 
   <div class="section-header fade-in">
     <div class="section-tag">Experience</div>
-    <div class="section-title">Internship</div>
+    <h2 class="section-title">Internship</h2>
   </div>
 
 
+  <div class="timeline">
   <div class="internship-card fade-in">
 
     <div class="internship-icon">
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <rect x="2" y="7" width="20" height="14" rx="2"/>
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
         <line x1="12" y1="12" x2="12" y2="12"/>
@@ -1320,7 +385,7 @@
     <div class="internship-meta">
 
       <div class="internship-meta-item">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="18" rx="2"/>
           <line x1="16" y1="2" x2="16" y2="6"/>
           <line x1="8" y1="2" x2="8" y2="6"/>
@@ -1330,7 +395,7 @@
       </div>
 
       <div class="internship-meta-item">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
           <circle cx="12" cy="10" r="3"/>
         </svg>
@@ -1338,7 +403,7 @@
       </div>
 
       <div class="internship-meta-item">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 16 14"/>
         </svg>
@@ -1364,7 +429,7 @@
       target="_blank"
       class="cert-view-btn"
     >
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
         <polyline points="15 3 21 3 21 9"/>
         <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1377,7 +442,7 @@
   <div class="internship-card fade-in">
 
     <div class="internship-icon">
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <rect x="2" y="7" width="20" height="14" rx="2"/>
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
         <line x1="12" y1="12" x2="12" y2="12"/>
@@ -1407,7 +472,7 @@
     <div class="internship-meta">
 
       <div class="internship-meta-item">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="18" rx="2"/>
           <line x1="16" y1="2" x2="16" y2="6"/>
           <line x1="8" y1="2" x2="8" y2="6"/>
@@ -1417,7 +482,7 @@
       </div>
 
       <div class="internship-meta-item">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
           <circle cx="12" cy="10" r="3"/>
         </svg>
@@ -1425,7 +490,7 @@
       </div>
 
       <div class="internship-meta-item">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 16 14"/>
         </svg>
@@ -1453,7 +518,7 @@
       target="_blank"
       class="cert-view-btn"
     >
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
         <polyline points="15 3 21 3 21 9"/>
         <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1462,23 +527,12 @@
     </a>
 
   </div>
+  </div>
 </section>
 
 
 
-<!-- PROJECTS -->
-<section id="projects">
 
-  <div class="section-header fade-in">
-    <div class="section-tag">What I've built</div>
-    <div class="section-title">Projects</div>
-  </div>
-
-  <div id="projectsGrid" class="projects-grid">
-    <div class="projects-message">Loading projects...</div>
-  </div>
-
-</section>
 
 
 <!-- CERTIFICATIONS -->
@@ -1486,7 +540,7 @@
 
   <div class="section-header fade-in">
     <div class="section-tag">Credentials</div>
-    <div class="section-title">Certifications</div>
+    <h2 class="section-title">Certifications</h2>
   </div>
 
   <div class="cert-grid">
@@ -1518,7 +572,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1555,7 +609,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1592,7 +646,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1629,7 +683,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1666,7 +720,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1703,7 +757,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1740,7 +794,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1777,7 +831,7 @@
         target="_blank"
         class="cert-view-btn"
       >
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
@@ -1796,7 +850,7 @@
 
   <div class="section-header fade-in">
     <div class="section-tag">Involvement</div>
-    <div class="section-title">Activities</div>
+    <h2 class="section-title">Activities</h2>
   </div>
 
   <div class="activity-card fade-in">
@@ -1829,7 +883,7 @@
 
   <div class="section-header fade-in">
     <div class="section-tag">Personal</div>
-    <div class="section-title">Languages &amp; Interests</div>
+    <h2 class="section-title">Languages &amp; Interests</h2>
   </div>
 
   <div class="about-grid fade-in">
@@ -1876,9 +930,9 @@
       Say hello
     </div>
 
-    <div class="section-title">
+    <h2 class="section-title">
       Get in touch
-    </div>
+    </h2>
 
   </div>
 
@@ -1950,7 +1004,7 @@
     </button>
 
 
-    <p id="contactStatus"></p>
+    <p id="contactStatus" role="status" aria-live="polite"></p>
 
   </form>
 
@@ -1963,7 +1017,7 @@
       class="contact-card"
     >
 
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
       </svg>
@@ -1978,7 +1032,7 @@
       class="contact-card"
     >
 
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2
         19.79 19.79 0 0 1-8.63-3.07
         A19.5 19.5 0 0 1 4.69 13
@@ -2003,7 +1057,7 @@
       class="contact-card"
     >
 
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7
         a2 2 0 0 0-2-2
         2 2 0 0 0-2 2v7h-4v-7
@@ -2023,7 +1077,7 @@
       class="contact-card"
     >
 
-      <svg viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M14 2H6a2 2 0 0 0-2 2v16
         a2 2 0 0 0 2 2h12
         a2 2 0 0 0 2-2V8z"/>
@@ -2039,272 +1093,240 @@
 </section>
 
 
+</main>
 <footer>
   © 2026 Michael Alden Gomez A · Chennai, India · Built with care
+  <a href="#about">Back to top ↑</a>
 </footer>
 
 
+<dialog id="certificateDialog" aria-labelledby="certificateTitle">
+  <div class="dialog-head"><h2 id="certificateTitle">Certificate</h2><div class="dialog-actions"><a class="btn-secondary" id="certificateExternal" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><button type="button" class="icon-button" id="certificateClose" aria-label="Close certificate preview">✕</button></div></div>
+  <iframe id="certificateFrame" class="certificate-frame" title="Certificate PDF preview" src="about:blank"></iframe><p class="dialog-note">If the PDF does not display, use Open PDF.</p>
+</dialog>
 <script>
-
-  /* ================================
-     FADE-IN ANIMATIONS
-     ================================ */
-
-  const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, 80);
-
-        observer.unobserve(entry.target);
-      }
-
-    });
-
-  }, {
-    threshold: 0.1
+(() => {
+  'use strict';
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const root = document.documentElement;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const themeButton = $('#themeToggle');
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.innerHTML = theme === 'dark'
+      ? '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>'
+      : '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35z"/></svg>';
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+    themeButton.setAttribute('aria-pressed', String(theme === 'light'));
+  }
+  setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  themeButton.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    try { localStorage.setItem('mag-theme', next); } catch {}
   });
+  const menu = $('#menuToggle'), navLinks = $('#navLinks');
+  const setMenu = open => {
+    navLinks.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+  menu.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menu.focus(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
+  matchMedia('(min-width: 801px)').addEventListener('change', () => setMenu(false));
 
-
-  document
-    .querySelectorAll('.fade-in')
-    .forEach(el => observer.observe(el));
-
-
-  /* ================================
-     SMOOTH SCROLL
-     ================================ */
-
-  document
-    .querySelectorAll('a[href^="#"]')
-    .forEach(anchor => {
-
-      anchor.addEventListener('click', function(e) {
-
-        e.preventDefault();
-
-        const target =
-          document.querySelector(this.getAttribute('href'));
-
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-
-      });
-
-    });
-
-
-
-  /* ================================
-     PROJECTS FROM MONGODB
-     ================================ */
-
-  const projectsGrid =
-    document.getElementById('projectsGrid');
-
-  async function loadProjects() {
-    try {
-      const response = await fetch('/api/projects');
-
-      if (!response.ok) {
-        throw new Error('Failed to load projects');
-      }
-
-      const projects = await response.json();
-
-      if (!projects.length) {
-        projectsGrid.innerHTML =
-          '<div class="projects-message">No projects available yet.</div>';
-        return;
-      }
-
-      projectsGrid.innerHTML = projects.map((project, index) => {
-        const technologies = Array.isArray(project.technologies)
-          ? project.technologies
-          : [];
-
-        const techTags = technologies.map(tech =>
-          `<span class="project-tech-tag">${escapeHtml(tech)}</span>`
-        ).join('');
-
-        const liveButton = project.liveUrl
-          ? `
-            <a
-              href="${escapeHtml(project.liveUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-btn"
-            >
-              <svg viewBox="0 0 24 24">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
-              Live Demo
-            </a>
-          `
-          : '';
-
-        return `
-          <article class="project-card fade-in">
-            <div class="project-number">
-              ${String(index + 1).padStart(2, '0')}
-            </div>
-
-            <div class="project-title">
-              ${escapeHtml(project.title)}
-            </div>
-
-            <p class="project-description">
-              ${escapeHtml(project.description)}
-            </p>
-
-            <div class="project-tech">
-              ${techTags}
-            </div>
-
-            <div class="project-actions">
-              <a
-                href="${escapeHtml(project.githubUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-btn"
-              >
-                <svg viewBox="0 0 24 24">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3"/>
-                  <path d="M16 22v-3.87a3.37 3.37 0 0 0-.94-2.61
-                  c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0
-                  20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65
-                  16 2.48a13.38 13.38 0 0 0-7 0C6.27.65
-                  5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44
-                  5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61
-                  6.44 7A3.37 3.37 0 0 0 9 18.16V22"/>
-                </svg>
-                GitHub
-              </a>
-
-              ${liveButton}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      // Re-enable fade-in animation for dynamically created cards
-      projectsGrid
-        .querySelectorAll('.fade-in')
-        .forEach(el => observer.observe(el));
-
-    } catch (error) {
-      console.error('Projects loading error:', error);
-
-      projectsGrid.innerHTML =
-        '<div class="projects-message">Could not load projects. Please refresh the page.</div>';
+  // Accessible links use their default hash navigation and CSS smooth scrolling.
+  const sectionLinks = $$('.nav-links a[href^="#"]');
+  function updateScroll() {
+    const max = root.scrollHeight - innerHeight;
+    $('#scrollProgress').style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    let current = 'about';
+    for (const section of $$('main > section[id]')) {
+      if (section.getBoundingClientRect().top <= 155) current = section.id;
     }
+    sectionLinks.forEach(a => {
+      if (a.hash === '#' + current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
   }
+  let scrollPending = false;
+  addEventListener('scroll', () => {
+    if (!scrollPending) { scrollPending = true; requestAnimationFrame(() => { updateScroll(); scrollPending = false; }); }
+  }, { passive: true });
+  addEventListener('resize', updateScroll);
+  updateScroll();
 
-  function escapeHtml(value) {
-    const div = document.createElement('div');
-    div.textContent = value ?? '';
-    return div.innerHTML;
+  const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: .08 }) : null;
+  if (revealObserver && !motion.matches) root.classList.add('reveal-ready');
+  function enhance(parent = document) {
+    $$('.fade-in', parent).forEach(el => {
+      if (revealObserver && !motion.matches && !el.classList.contains('visible')) revealObserver.observe(el);
+      else el.classList.add('visible');
+    });
+    $$('.edu-card,.skill-card,.internship-card,.cert-card,.activity-card,.project-card,.hero-stats>div,.contact-card,.about-grid>div',parent).forEach(card => {
+      if (card.dataset.enhanced) return;
+      card.dataset.enhanced = 'true';
+      card.classList.add('tilt');
+      card.addEventListener('pointermove', e => {
+        if (motion.matches || e.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
+        const r = card.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+        card.style.setProperty('--mx', x*100+'%'); card.style.setProperty('--my', y*100+'%');
+        if (card.classList.contains('internship-card')) return;
+        if (card.classList.contains('visible') || !card.classList.contains('fade-in')) {
+          card.style.transform = 'perspective(1000px) rotateX(' + ((.5-y)*5) + 'deg) rotateY(' + ((x-.5)*5) + 'deg) translateY(-2px)';
+        }
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
   }
+  enhance();
+  const art = $('.hero-art'), particles = $('.particles');
+  for (let i = 0; i < 30; i++) {
+    const dot = document.createElement('i'); dot.className = 'particle';
+    dot.style.cssText = '--px:'+(i*37%97+1)+'%;--py:'+(i*23%95+2)+'%;--ps:'+(2+i%3)+'px;--pd:'+(3+i%5)+'s;--delay:-'+(i%7)+'s';
+    particles.append(dot);
+  }
+  art.addEventListener('pointermove', e => {
+    if (motion.matches || e.pointerType === 'touch') return;
+    const r = art.getBoundingClientRect();
+    art.style.setProperty('--orb-x', ((e.clientX-r.left)/r.width-.5)*22+'px');
+    art.style.setProperty('--orb-y', ((e.clientY-r.top)/r.height-.5)*22+'px');
+  });
+  art.addEventListener('pointerleave', () => { art.style.removeProperty('--orb-x'); art.style.removeProperty('--orb-y'); });
 
+  // Project API: same endpoint and fields as the original Express application.
+  const grid = $('#projectsGrid'), controls = $('#projectControls'), search = $('#projectSearch'),
+    technology = $('#technologyFilter'), count = $('#projectCount');
+  let projects = [];
+  const create = (tag, className, content) => {
+    const el = document.createElement(tag); if (className) el.className = className;
+    if (content !== undefined) el.textContent = String(content); return el;
+  };
+  function safeURL(value) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) ? u.href : null; }
+    catch { return null; }
+  }
+  function projectLink(label, value) {
+    const url = safeURL(value); if (!url) return null;
+    const a = create('a', 'project-btn', label + ' ↗'); a.href = url;
+    a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+  }
+  function showMessage(message, retry = false) {
+    const card = create('div', 'projects-message');
+    card.append(create('p', '', message));
+    if (retry) {
+      const button = create('button','retry-button','Try again'); button.type = 'button';
+      button.addEventListener('click', loadProjects); card.append(button);
+    }
+    grid.replaceChildren(card);
+  }
+  function renderProjects() {
+    const query = search.value.trim().toLowerCase(), selected = technology.value;
+    const filtered = projects.filter(p => {
+      const matchesTech = !selected || p.technologies.some(t => t.toLowerCase() === selected);
+      const matchesSearch = [p.title,p.description,...p.technologies].join(' ').toLowerCase().includes(query);
+      return matchesTech && matchesSearch;
+    });
+    count.textContent = 'Showing '+filtered.length+' of '+projects.length+' projects';
+    if (!filtered.length) { showMessage('No projects match your search. Try another keyword or technology.'); return; }
+    const fragment = document.createDocumentFragment();
+    filtered.forEach(p => {
+      const card = create('article','project-card fade-in');
+      const visual = create('div','project-visual'); visual.setAttribute('aria-hidden','true');
+      visual.style.background = 'radial-gradient(circle at 80% 15%,#158da67c,transparent 55%),linear-gradient(140deg,#271850,#18284b)';
+      visual.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 9-3 3 3 3m8-6 3 3-3 3m-3-7-2 8"/></svg>';
+      if (p.featured) visual.append(create('span','project-featured','Featured'));
+      card.append(visual,create('h3','project-title',p.title),create('p','project-description',p.description));
+      const tags = create('div','project-tech'); p.technologies.forEach(t => tags.append(create('span','project-tech-tag',t))); card.append(tags);
+      const actions = create('div','project-actions');
+      [projectLink('GitHub',p.githubUrl),projectLink('Live demo',p.liveUrl)].filter(Boolean).forEach(a=>actions.append(a));
+      if (actions.childElementCount) card.append(actions);
+      fragment.append(card);
+    });
+    grid.replaceChildren(fragment); enhance(grid); updateScroll();
+  }
+  async function loadProjects() {
+    controls.hidden = true; count.textContent = 'Loading projects…'; grid.setAttribute('aria-busy','true');
+    showMessage('Loading projects…');
+    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch('/api/projects', { signal: controller.signal, headers: { Accept:'application/json' } });
+      if (!response.ok) throw new Error('Projects API HTTP '+response.status);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('Projects API did not return an array');
+      projects = data.filter(p => p && typeof p === 'object').map(p => ({
+        title: typeof p.title === 'string' ? p.title : 'Untitled project',
+        description: typeof p.description === 'string' ? p.description : '',
+        technologies: [...new Set(Array.isArray(p.technologies) ? p.technologies.filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim()) : [])],
+        githubUrl:p.githubUrl, liveUrl:p.liveUrl, featured:p.featured === true
+      }));
+      if (!projects.length) { count.textContent = ''; showMessage('No projects have been published yet. Check back soon.'); return; }
+      const options = new Map();
+      projects.forEach(p => p.technologies.forEach(t => options.set(t.toLowerCase(),t)));
+      technology.replaceChildren(new Option('All technologies',''));
+      [...options.entries()].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([key,label])=>technology.add(new Option(label,key)));
+      search.value = ''; controls.hidden = false; renderProjects();
+    } catch (err) {
+      console.error('Projects loading error:',err);
+      count.textContent = ''; showMessage('Projects are temporarily unavailable. Please try again in a moment.',true);
+    } finally { clearTimeout(timeout); grid.setAttribute('aria-busy','false'); }
+  }
+  search.addEventListener('input', renderProjects); technology.addEventListener('change',renderProjects);
   loadProjects();
 
+  // PDF preview retains original links (including open-in-new-tab fallback).
+  const dialog = $('#certificateDialog'), frame = $('#certificateFrame'), external = $('#certificateExternal');
+  let previousFocus;
+  $$('.cert-view-btn').forEach(link => {
+    const credential = link.closest('.cert-card')?.querySelector('.cert-name')?.textContent.trim() ||
+      link.closest('.internship-card')?.querySelector('.internship-role')?.textContent.trim() || 'Certificate';
+    link.setAttribute('aria-label', 'View certificate: ' + credential);
+    link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !dialog.showModal) return;
+    e.preventDefault(); previousFocus = link;
+    const label = link.closest('.cert-card')?.querySelector('.cert-name')?.textContent.trim() ||
+      link.closest('.internship-card')?.querySelector('.internship-role')?.textContent.trim() || 'Certificate';
+    $('#certificateTitle').textContent = label; frame.title = label + ' PDF preview'; external.href = link.href;
+    frame.src = link.href; dialog.showModal(); $('#certificateClose').focus();
+  }); });
+  $('#certificateClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{ if(e.target === dialog) { const r = dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close(); } });
+  dialog.addEventListener('close',()=>{frame.src='about:blank'; previousFocus?.focus();});
 
-  /* ================================
-     CONTACT FORM
-     ================================ */
-
-  const contactForm =
-    document.getElementById('contactForm');
-
-  const contactStatus =
-    document.getElementById('contactStatus');
-
-
-  contactForm.addEventListener('submit', async function(event) {
-
-    event.preventDefault();
-
-    contactStatus.textContent = 'Sending...';
-    contactStatus.style.color =
-      'rgba(247,244,239,0.7)';
-
-
-    const formData = {
-
-      name:
-        document.getElementById('name').value.trim(),
-
-      email:
-        document.getElementById('email').value.trim(),
-
-      message:
-        document.getElementById('message').value.trim()
-
-    };
-
-
+  // Contact API: original request format, same endpoint, no fake success.
+  const form = $('#contactForm'), status = $('#contactStatus'), submit = $('.contact-submit');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    const payload = {name:$('#name').value.trim(),email:$('#email').value.trim(),message:$('#message').value.trim()};
+    if (!payload.name || !payload.email || !payload.message) {status.dataset.state='error';status.textContent='Please complete all fields.';return;}
+    submit.disabled = true; submit.textContent = 'Sending…'; status.dataset.state = ''; status.textContent = 'Sending your message…';
+    const controller = new AbortController(), timeout = setTimeout(()=>controller.abort(),20000);
     try {
-
-      const response = await fetch('/api/contact', {
-
-        method: 'POST',
-
-        headers: {
-          'Content-Type': 'application/json'
-        },
-
-        body: JSON.stringify(formData)
-
-      });
-
-
+      const response = await fetch('/api/contact', {method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+      if (!response.ok) throw new Error('Contact API HTTP '+response.status);
       const data = await response.json();
-
-
-      if (!response.ok) {
-        throw new Error(
-          data.error || 'Something went wrong'
-        );
-      }
-
-
-      contactStatus.textContent =
-        '✓ Message sent successfully!';
-
-      contactStatus.style.color =
-        '#2ecc8a';
-
-
-      contactForm.reset();
-
-
-    } catch (error) {
-
-      console.error(
-        'Contact form error:',
-        error
-      );
-
-      contactStatus.textContent =
-        '✕ Could not send message. Please try again.';
-
-      contactStatus.style.color =
-        '#ff8a8a';
-
-    }
-
+      if (data && (data.error || data.success === false)) throw new Error('Contact API reported failure');
+      status.dataset.state='success';status.textContent='✓ Message sent successfully!';form.reset();
+    } catch(err) {
+      console.error('Contact form error:',err);status.dataset.state='error';status.textContent='Could not send your message. Please try again or use the email link.';
+    } finally {clearTimeout(timeout);submit.disabled=false;submit.textContent='Send Message';}
   });
-
+  $$('a[target="_blank"]').forEach(a=>a.rel='noopener noreferrer');
+})();
 </script>
 
 </body>

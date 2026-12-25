@@ -5,6 +5,29 @@ const Project = require('./models/Project');
 
 const projects = [
   {
+    title: 'TaskFlow — Task Management Application',
+    description:
+      'A full-stack task management application with secure JWT authentication, task organization, advanced search and filtering, dashboard analytics, and real-time updates using Socket.IO.',
+    technologies: [
+      'React',
+      'Vite',
+      'React Router',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Socket.IO',
+      'JWT',
+      'bcrypt',
+      'Axios'
+    ],
+    githubUrl:
+      'https://github.com/Alden673/Taskflow',
+    liveUrl:
+      'https://taskflow-puce-chi-49.vercel.app/',
+    featured: true
+  },
+
+  {
     title: 'Instagram Business Intelligence',
     description:
       'AI-powered Instagram analytics and content strategy assistant that analyzes post performance, engagement, reach, content trends, and generates evidence-based strategy insights.',
