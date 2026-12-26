@@ -797,7 +797,16 @@ $('#commandOpen').onclick=openCommand;$('#commandInput').oninput=renderCommands;
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!document.querySelector('dialog[open]'))openCommand();else if($('#commandDialog').open)$('#commandDialog').close()}});
 $('#commandInput').addEventListener('keydown',e=>{if(!cmdItems.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cmdIndex=(cmdIndex+(e.key==='ArrowDown'?1:-1)+cmdItems.length)%cmdItems.length;const items=$$('.command-item');items.forEach((b,i)=>b.classList.toggle('active',i===cmdIndex));items[cmdIndex].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();$('#commandDialog').close();cmdItems[cmdIndex][2]()}});
 $('#askLaunch').onclick=()=>openDialog($('#askDialog'));
-function answer(q){if(/techno summit|coding challenge|innovation unbound|vit chennai|aion|hackathon|extracurricular|activities/i.test(q))return profile.activities.map(x=>x.name+' — '+x.description).join('\n');q=q.toLowerCase();if(/skill|tool|language|technolog/.test(q))return profile.skills.map(g=>g.group+': '+g.tags.join(', ')).join('\n');if(/intern|experience|thiranex|codec/.test(q))return profile.experience.map(x=>x.role+' at '+x.company+' ('+x.meta[0]+'). '+x.description).join('\n\n');if(/project|github|work sample/.test(q))return projectState==='ready'?(projects.length?projects.map(p=>p.title+' — '+p.technologies.join(', ')).join('\n'):'No projects published yet.'):'Project data is temporarily unavailable. Try the Work view.';if(/certif|course|credential/.test(q))return profile.certificates.map(c=>c.name+' — '+c.issuer).join('\n');if(/educat|college|degree|university|sathyabama/.test(q))return Object.values(profile.education).join('\n');if(/open|opportunit|hire|job|contact|email|resume/.test(q))return profile.contactDescription+' You can reach me at '+profile.contacts[0].text+' or use the Contact page.';if(/hobb|interest|activit/.test(q))return profile.interests.join(', ')+'. '+profile.activities[0].description;if(/who|about|name|hello|hi\b/.test(q))return profile.bio;return 'I can answer questions using the portfolio’s published information. Try asking about projects, internships, education, skills or certificates.'}
+function answer(q){
+  const fit = /\b(worth|ready|good fit|good candidate|qualified|recommend|suitable|stand out|why (?:should|choose|hire)|should (?:i|we)|deserve)\b/i;
+  if (fit.test(q) && /\b(interns?|internships?|hiring|hire|interview|candidate|role|job|fit|team)\b/i.test(q)) {
+    if (/\b(data|analyst|analytics|sql|python)\b/i.test(q))
+      return 'At Codec Technologies, Alden used Python and SQL to analyse datasets with industry mentors. A good interview question would be how he decided which parts of the analysis to do in SQL and which to do in Python.';
+    if (/web|full.?stack|front.?end|back.?end/i.test(q))
+      return 'During his full-stack internship at Thiranex, Alden studied how web forms send data to a server and how the response updates the page. Ask him to walk through what happens when a visitor submits a form.';
+    return 'Alden has experience in both data analytics and web development. He used Python and SQL to analyse datasets at Codec Technologies and studied how web forms communicate with servers at Thiranex.';
+  }
+  if(/techno summit|coding challenge|innovation unbound|vit chennai|aion|hackathon|extracurricular|activities/i.test(q))return profile.activities.map(x=>x.name+' — '+x.description).join('\n');q=q.toLowerCase();if(/skill|tool|language|technolog/.test(q))return profile.skills.map(g=>g.group+': '+g.tags.join(', ')).join('\n');if(/intern|experience|thiranex|codec/.test(q))return profile.experience.map(x=>x.role+' at '+x.company+' ('+x.meta[0]+'). '+x.description).join('\n\n');if(/project|github|work sample/.test(q))return projectState==='ready'?(projects.length?projects.map(p=>p.title+' — '+p.technologies.join(', ')).join('\n'):'No projects published yet.'):'Project data is temporarily unavailable. Try the Work view.';if(/certif|course|credential/.test(q))return profile.certificates.map(c=>c.name+' — '+c.issuer).join('\n');if(/educat|college|degree|university|sathyabama/.test(q))return Object.values(profile.education).join('\n');if(/open|opportunit|hire|job|contact|email|resume/.test(q))return profile.contactDescription+' You can reach me at '+profile.contacts[0].text+' or use the Contact page.';if(/hobb|interest|activit/.test(q))return profile.interests.join(', ')+'. '+profile.activities[0].description;if(/who|about|name|hello|hi\b/.test(q))return profile.bio;return 'I can answer questions using the portfolio’s published information. Try asking about projects, internships, education, skills or certificates.'}
 const askHistory = [];
 let asking = false;
 async function ask(q) {
@@ -827,7 +836,7 @@ async function ask(q) {
     askHistory.push({question:q,answer:result.slice(0,600)});
     if(askHistory.length>2)askHistory.shift();
   } catch {
-    result='Offline answer · '+answer(q);
+    result='From the portfolio · '+answer(q);
   } finally {
     clearInterval(pulse);
     clearTimeout(timer);
