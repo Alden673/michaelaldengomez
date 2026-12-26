@@ -471,7 +471,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-*/.event-entry{display:grid;grid-template-columns:minmax(220px,31%) 1fr;gap:clamp(18px,3vw,46px);align-items:center}.event-preview{background:white;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:9px;cursor:zoom-in}.event-preview img{display:block;width:100%;height:auto;aspect-ratio:1.415;object-fit:contain;transition:transform .45s var(--ease)}.event-preview:hover img{transform:scale(1.025)}#vitOpen{margin-top:16px}.event-entry .section-label{display:block;margin-bottom:10px}@media(max-width:720px){.event-entry{grid-template-columns:1fr}.event-preview{max-width:440px}} </style>
+*/.event-entry{display:grid;grid-template-columns:minmax(220px,31%) 1fr;gap:clamp(18px,3vw,46px);align-items:center}.event-preview{background:white;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:9px;cursor:zoom-in}.event-preview img{display:block;width:100%;height:auto;aspect-ratio:1.415;object-fit:contain;transition:transform .45s var(--ease)}.event-preview:hover img{transform:scale(1.025)}#vitOpen{margin-top:16px}.event-entry .section-label{display:block;margin-bottom:10px}@media(max-width:720px){.event-entry{grid-template-columns:1fr}.event-preview{max-width:440px}} #contactNote,#contactBackup{font-size:13px;line-height:1.55;overflow-wrap:anywhere;color:var(--muted)}
+#contactBackup{text-decoration:underline;text-underline-offset:3px}
+#contactBackup:hover,#contactStatus[data-state="success"]{color:var(--accent)}
+#sendContact:disabled{opacity:.7;cursor:progress}
+</style>
 </head>
 <body>
 <div id="intro" class="intro" hidden><canvas id="sky" aria-hidden="true"></canvas><div class="prologue">Michael <i>Alden</i></div><button id="skipIntro">Skip intro ↗</button></div>
@@ -550,7 +554,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="view contact-view" id="contactView" data-view="contact" aria-labelledby="contactTitle" hidden>
     <div class="contact-layout">
      <div class="contact-intro"><p class="section-label">Contact</p><h1 id="contactTitle">Let’s<br><em>connect<span>.</span></em></h1><p>I&#x27;m always open to new opportunities, collaborations, or just a good conversation about tech.</p><div class="contact-links"><a href="mailto:alden.agnel06@gmail.com" >alden.agnel06@gmail.com<span>↗</span></a><a href="tel:+919840128270" >+91 98401 28270<span>↗</span></a><a href="https://www.linkedin.com/in/alden-gomez-169864314" target="_blank" rel="noopener noreferrer" >LinkedIn<span>↗</span></a><a href="Michael_Alden_Resume.pdf" target="_blank" rel="noopener noreferrer" >View Resume<span>↗</span></a></div></div>
-     <form id="contactForm" class="contact-form"><h2>Write a message</h2><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" maxlength="200" placeholder="Name"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Email address"><label for="message">Message</label><textarea id="message" name="message" required rows="6" maxlength="5000" placeholder="Tell me what you have in mind…"></textarea><button type="submit" id="sendContact" class="primary-button">Send message ↗</button><p id="contactStatus" role="status"></p></form>
+     <form method="post" id="contactForm" class="contact-form"><h2>Write a message</h2><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" maxlength="200" placeholder="Name"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Email address"><label for="message">Message</label><textarea id="message" name="message" required rows="6" maxlength="5000" placeholder="Tell me what you have in mind…"></textarea><input type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true" hidden style="display:none"><p id="contactNote"></p><button type="submit" id="sendContact" class="primary-button">Send message ↗</button><p id="contactStatus" role="status" aria-atomic="true"></p><a id="contactBackup" href="mailto:alden.agnel06@gmail.com">Email directly · alden.agnel06@gmail.com ↗</a></form>
     </div>
    </section>
   </main>
@@ -848,7 +852,94 @@ async function ask(q) {
 
 $('#askForm').onsubmit=e=>{e.preventDefault();ask($('#askInput').value);$('#askInput').value=''};$$('.ask-chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
 
-$('#contactForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=$('#sendContact'),status=$('#contactStatus');if(btn.disabled)return;const payload=Object.fromEntries(new FormData(form));for(const k in payload)payload[k]=payload[k].trim();if(!payload.name||!payload.email||!payload.message){status.textContent='Please complete all fields.';return}btn.disabled=true;status.textContent='Sending…';const c=new AbortController();const timeout=setTimeout(()=>c.abort(),15000);try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:c.signal});const data=await r.json();if(!r.ok||data.error||data.success===false)throw Error(data.error||'Unable to send');status.textContent='Message sent. Thank you!';form.reset()}catch{status.textContent='Unable to send. Please try again or use my email link.'}finally{clearTimeout(timeout);btn.disabled=false}};
+function setupPortfolioContact(endpoint) {
+  const form = document.querySelector('#contactForm');
+  const button = form.querySelector('#sendContact');
+  const status = form.querySelector('#contactStatus');
+  const backup = form.querySelector('#contactBackup');
+  const fields = ['name','email','message'].map(key => form.elements.namedItem(key));
+  const active = /^https:\/\/formspree\.io\/f\/[a-z0-9_-]+$/i.test(endpoint);
+  const label = active ? 'Send message ↗' : 'Open email app ↗';
+  const address = 'mailto:alden.agnel06@gmail.com';
+  button.textContent = label;
+  form.querySelector('#contactNote').textContent = active
+    ? 'Your message goes to Alden via Formspree.'
+    : 'This opens a draft. Press Send in your email app to finish.';
+  let lastSent = '';
+  function updateDraft() {
+    const [name,email,message] = fields.map(field => field.value.trim());
+    const body = message + '\n\n' + name + '\n' + email;
+    backup.href = address + '?subject=' + encodeURIComponent('Portfolio enquiry from ' + name)
+      + '&body=' + encodeURIComponent(body);
+    return {name,email,message};
+  }
+  form.addEventListener('input', () => {
+    updateDraft();
+    status.textContent = '';
+    status.removeAttribute('data-state');
+  });
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const payload = updateDraft();
+    status.removeAttribute('data-state');
+    if (!payload.name || !payload.message || !payload.email || !form.reportValidity()) {
+      status.textContent = 'Please complete all three fields.';
+      return;
+    }
+    if (form.elements.namedItem('_gotcha').value) {
+      status.textContent = 'Please use the email link below.';
+      return;
+    }
+    if (!active) {
+      status.textContent = 'Send the draft in your email app. If it didn’t open, copy the address below.';
+      location.href = backup.href;
+      return;
+    }
+    const signature = JSON.stringify(payload);
+    if (lastSent === signature) {
+      status.textContent = 'You already sent this message.';
+      return;
+    }
+    button.disabled = true;
+    fields.forEach(field => field.readOnly = true);
+    button.textContent = 'Sending…';
+    status.textContent = 'Sending your message…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(endpoint, {
+        method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'},
+        body:JSON.stringify({...payload, _subject:'New portfolio enquiry', _gotcha:''}),
+        signal:controller.signal
+      });
+      if (response.status === 429) {
+        status.textContent = 'Too many requests. Try again in a minute or use the email link below.';
+        return;
+      }
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (!data || data.ok === false || data.error || data.errors?.length) throw Error();
+      lastSent = signature;
+      form.reset();
+      backup.href = address;
+      status.dataset.state = 'success';
+      status.textContent = '✓ Message submitted. Thank you!';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        status.animate?.([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:320});
+      }
+    } catch {
+      status.textContent = 'Submission couldn’t be confirmed. Your message is still here. You can email it directly below.';
+    } finally {
+      clearTimeout(timer);
+      fields.forEach(field => field.readOnly = false);
+      button.disabled = false;
+      button.textContent = label;
+    }
+  };
+}
+setupPortfolioContact('');
+
 
 const stage=$('#artStage'),stageCanvas=$('#stageCanvas'),ctx=stageCanvas.getContext('2d');
 let paused=motionDisabled,artFrame=0,px=.5,py=.5,rx=.18,ry=.0,mode=0,visualTime=0,lastFrame=0;
