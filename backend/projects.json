@@ -19,6 +19,26 @@
     "featured": true
   },
   {
+    "title": "BlueBlog — Full-Stack Blog Platform",
+    "description": "Publish and edit articles, discuss posts in the comments, and find stories by keyword or category. Authors can manage their own posts and comments through authenticated API routes.",
+    "technologies": [
+      "React",
+      "Vite",
+      "React Router",
+      "Axios",
+      "CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "bcrypt"
+    ],
+    "githubUrl": "https://github.com/Alden673/blog-platform",
+    "liveUrl": "",
+    "featured": true
+  },
+  {
     "title": "Instagram Business Intelligence",
     "description": "AI-powered Instagram analytics and content strategy assistant that analyzes post performance, engagement, reach, content trends, and generates evidence-based strategy insights.",
     "technologies": [
