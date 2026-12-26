@@ -484,6 +484,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #askMessages .chat-file a:first-of-type,#askMessages .chat-file a:hover{background:var(--accent);color:var(--accent-ink)}
 #askMessages .chat-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .project-detail .description{font-size:clamp(1rem,1.1vw,1.1rem);line-height:1.7;max-width:70ch}
+#resumeDialog{width:min(920px,96vw);margin:auto;overflow:hidden}
+#resumeDialog[open]{display:flex;flex-direction:column}
+#resumeDialog .resume-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.resume-bar h2{font-size:18px;margin-right:auto}
+.resume-bar a,.resume-bar button:not([data-close]){font:600 13px var(--display);color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:10px;background:transparent}
+.resume-bar a[download]{background:var(--accent);color:var(--accent-ink)}
+#resumeSheet{min-height:0;overflow:auto;overscroll-behavior:contain;background:white}
+#resumeSheet img{display:block;width:100%;height:auto;max-width:none}
+#resumeSheet.zoom img{width:max(120%,860px)}
+.resume-transcript{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:520px){.resume-bar h2{flex-basis:70%}.resume-bar button[data-close]{order:-1}.resume-bar h2{order:-2}.resume-bar a,.resume-bar button:not([data-close]){padding:9px 7px}}
 </style>
 </head>
 <body>
@@ -499,7 +510,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="actions"><button id="replay" title="Replay intro" aria-label="Replay intro">↻</button>
  <button id="commandOpen" type="button" aria-label="Search portfolio" title="Search (Ctrl K)"><span class="lens"></span></button>
  <button id="motionSwitch" type="button" aria-label="Turn motion off" title="Toggle motion"><span id="motionIcon">Ⅱ</span></button><button id="themeSwitch" type="button" aria-label="Switch colour theme"><span id="themeIcon">☀</span></button>
- <a href="Michael_Alden_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+ <a href="/Michael_Alden_Resume.pdf" data-resume aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
  </div>
  </div>
 </header>
@@ -538,7 +549,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
    </section>
    <section class="view profile-view" id="profileView" data-view="profile" aria-labelledby="profileTitle" hidden>
-    <div class="page-heading profile-heading"><div><p class="section-label">Profile</p><h1 id="profileTitle">Behind the <em>code<span>.</span></em></h1></div><a class="outline-button" href="Michael_Alden_Resume.pdf" target="_blank" rel="noopener noreferrer">Open résumé ↗</a></div>
+    <div class="page-heading profile-heading"><div><p class="section-label">Profile</p><h1 id="profileTitle">Behind the <em>code<span>.</span></em></h1></div><a class="outline-button" href="/Michael_Alden_Resume.pdf" data-resume aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Open résumé ↗</a></div>
     <nav class="profile-tabs" id="profileTabs" aria-label="Profile sections"><a href="#profile" data-tab="overview">Overview</a><a href="#internship" data-tab="experience">Experience</a><a href="#skills" data-tab="skills">Toolkit</a><a href="#certifications" data-tab="credentials">Credentials</a><a href="#activities" data-tab="activities">Beyond code</a></nav>
     <div id="profileOverview" class="profile-panel" data-panel="overview">
       <div class="profile-grid"><div class="profile-intro"><h2>Learning through doing.</h2><p>IT undergraduate at Sathyabama Institute of Science and Technology, passionate about data science, Python, and cloud technologies. Certified across 8 industry courses — building real skills for a data-driven world.</p><a class="text-link" href="#internship">Explore experience →</a></div><div class="education-sheet" id="education"><p class="section-label">Education</p><h2>Sathyabama Institute of Science and Technology</h2><p>Bachelor of Technology — Information Technology</p><p>Chennai, India · 2024 – 2028</p></div></div>
@@ -562,7 +573,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 <section class="view contact-view" id="contactView" data-view="contact" aria-labelledby="contactTitle" hidden>
     <div class="contact-layout">
-     <div class="contact-intro"><p class="section-label">Contact</p><h1 id="contactTitle">Let’s<br><em>connect<span>.</span></em></h1><p>I&#x27;m always open to new opportunities, collaborations, or just a good conversation about tech.</p><div class="contact-links"><a href="mailto:alden.agnel06@gmail.com" >alden.agnel06@gmail.com<span>↗</span></a><a href="tel:+919840128270" >+91 98401 28270<span>↗</span></a><a href="https://www.linkedin.com/in/alden-gomez-169864314" target="_blank" rel="noopener noreferrer" >LinkedIn<span>↗</span></a><a href="Michael_Alden_Resume.pdf" target="_blank" rel="noopener noreferrer" >View Resume<span>↗</span></a></div></div>
+     <div class="contact-intro"><p class="section-label">Contact</p><h1 id="contactTitle">Let’s<br><em>connect<span>.</span></em></h1><p>I&#x27;m always open to new opportunities, collaborations, or just a good conversation about tech.</p><div class="contact-links"><a href="mailto:alden.agnel06@gmail.com" >alden.agnel06@gmail.com<span>↗</span></a><a href="tel:+919840128270" >+91 98401 28270<span>↗</span></a><a href="https://www.linkedin.com/in/alden-gomez-169864314" target="_blank" rel="noopener noreferrer" >LinkedIn<span>↗</span></a><a href="/Michael_Alden_Resume.pdf" data-resume aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" >View Resume<span>↗</span></a></div></div>
      <form method="post" id="contactForm" class="contact-form"><h2>Write a message</h2><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" maxlength="200" placeholder="Name"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Email address"><label for="message">Message</label><textarea id="message" name="message" required rows="6" maxlength="5000" placeholder="Tell me what you have in mind…"></textarea><input type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true" hidden style="display:none"><p id="contactNote"></p><button type="submit" id="sendContact" class="primary-button">Send message ↗</button><p id="contactStatus" role="status" aria-atomic="true"></p><a id="contactBackup" href="mailto:alden.agnel06@gmail.com">Email directly · alden.agnel06@gmail.com ↗</a></form>
     </div>
    </section>
@@ -574,6 +585,87 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="vitDialog" class="pdf-dialog" aria-labelledby="vitTitle"><header><h2 id="vitTitle">Innovation Unbound Prelims · Certificate of participation</h2><a href="Innovation-Unbound-2026.pdf" download>Download PDF ↓</a><button type="button" data-close aria-label="Close certificate">×</button></header><div class="eventPhoto"><img loading="lazy" alt="VIT Chennai preliminary round participation certificate for Michael Alden Gomez A" src="Innovation-Unbound-2026.webp"></div></dialog>
 <dialog id="summitDialog" class="pdf-dialog" aria-labelledby="summitTitle"><header><h2 id="summitTitle">Techno Summit 2024 · Coding Challenge · Certificate of participation</h2><a href="Techno-Summit-2024.pdf" download>Download PDF ↓</a><button type="button" data-close aria-label="Close certificate">×</button></header><div class="eventPhoto"><img loading="lazy" alt="Sathyabama Coding Challenge participation certificate for Michael Alden Gomez A" src="Techno-Summit-2024.webp"></div></dialog>
 <dialog id="aionDialog" class="pdf-dialog" aria-labelledby="aionTitle"><header><h2 id="aionTitle">AION 2026 · Certificate of participation</h2><a href="AION-2026.pdf" download>Download PDF ↓</a><button type="button" data-close aria-label="Close certificate">×</button></header><div class="eventPhoto"><img loading="lazy" alt="SIMATS Engineering certificate of participation for Michael Alden Gomez A, 21 August 2026" src="AION-2026.webp"></div></dialog>
+<dialog id="resumeDialog" aria-labelledby="resumeTitle">
+  <div class="resume-bar">
+    <h2 id="resumeTitle">Résumé</h2>
+    <button type="button" id="resumeZoom" aria-controls="resumeSheet" aria-pressed="false">Zoom in</button>
+    <a href="/Michael_Alden_Resume.pdf" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+    <a href="/Michael_Alden_Resume.pdf" download="Michael_Alden_Resume.pdf">Download ↓</a>
+    <button type="button" data-close aria-label="Close résumé" autofocus>×</button>
+  </div>
+  <div id="resumeSheet" tabindex="0" role="region" aria-label="Résumé preview">
+    <img id="resumePage" loading="lazy" src="/resume-preview.png" width="1632" height="2112" alt="Michael Alden Gomez A — résumé">
+    <div class="resume-transcript">MICHAEL ALDEN GOMEZ A
+Chennai, India | +91 98401 28270 | alden.agnel06@gmail.com | in/michael-alden-gomez-a-169864314
+Portfolio: michaelaldengomez.vercel.app
+
+OBJECTIVE
+Motivated Information Technology undergraduate with hands-on knowledge in Python, data analysis, SQL, and cloud fundamentals.
+Seeking opportunities to apply technical skills in real-world environments, contribute to data-driven projects, and grow in the fields of
+analytics and software development.
+
+EDUCATION
+Sathyabama Institute of Science and Technology
+Bachelor of Technology, Information Technology
+
+Chennai, India
+2024 – 2028
+
+INTERNSHIPS
+Thiranex
+Remote
+Full Stack Development Intern
+Sep 2026 – Sep 2026
+• Completed a one-month internship in full-stack web development, covering both client-side and server-side programming.
+• Explored how a web interface captures user input and sends requests to a server for processing.
+• Studied how the front end uses server responses to update the information displayed to users.
+Codec Technologies Pvt. Ltd.
+Data Analytics Intern
+
+Remote
+Apr 2026 – May 2026
+
+AICTE &amp; ICAC Approved Internship Program
+
+• Completed a 1-month approved Data Analytics internship, gaining practical experience in data analysis tools and techniques.
+• Worked on real-world data analytics projects under the mentorship of industry professionals at Codec Technologies.
+• Applied Python and SQL skills to analyse datasets, derive insights, and contribute to data-driven decision-making.
+TECHNICAL SKILLS
+Programming Languages: Python, C Programming, SQL
+Tools &amp; Software: Microsoft Excel, Microsoft Word, Microsoft PowerPoint
+Databases: SQL, Relational Databases
+Other: Data Analysis, Cloud Computing Fundamentals, MATLAB
+
+CERTIFICATIONS
+•
+•
+•
+•
+•
+•
+•
+•
+
+Python for Data Science — Reliance Foundation Academy
+Python 101 for Data Science — IBM
+Data Analysis with Python — IBM
+SQL and Relational Databases 101 — IBM
+Prompt Engineering for Everyone — IBM
+Introduction to Cloud — IBM
+Microsoft 365 Fundamentals (with Honours)— Coursera
+Organize Tabular Data in MATLAB — MathWorks
+
+CO-CURRICULAR ACTIVITIES
+• Innovation Unbound 2026: My team was shortlisted for the 24-hour hackathon at VIT Chennai.
+• AION 2026: Participated in the national inter-college AI hackathon hosted by SIMATS Engineering, Chennai.
+• Techno Summit 2024: Participated in the Coding Challenge at Sathyabama Institute of Science and Technology.
+LANGUAGES
+English | Tamil
+
+HOBBIES &amp; INTERESTS
+Exploring AI tools &amp; emerging technologies | Problem solving | Cricket | Listening to music | Watching documentaries</div>
+  </div>
+</dialog>
 <dialog id="pdfDialog" class="pdf-dialog" aria-labelledby="pdfTitle"><header><h2 id="pdfTitle">Certificate</h2><div><a id="pdfExternal" href="#" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><button type="button" data-close aria-label="Close PDF">×</button></div></header><iframe id="pdfFrame" src="about:blank" title="Certificate PDF preview"></iframe><p class="dialog-footer">If the preview cannot load, use Open PDF.</p></dialog>
 <dialog id="askDialog" class="ask-dialog" aria-labelledby="askTitle"><header><div><h2 id="askTitle">Ask Alden</h2><p>AI replies use Groq with your question and up to two prior exchanges. AI can make mistakes. Keep private details out.</p></div><button type="button" data-close aria-label="Close assistant">×</button></header><div id="askMessages" role="log" aria-live="polite"><p class="reply">Hey! 👋 I’m Alden’s AI sidekick. I’d shake your hand, but I’m a chat bubble. Want to hear about his projects or internships?</p></div><div class="ask-chips"><button type="button">Skills?</button><button type="button">Internships?</button><button type="button">Projects?</button><button type="button">Open to work?</button><button type="button">Tell me a joke</button></div><form id="askForm"><input id="askInput" aria-label="Ask a question" maxlength="250" placeholder="Ask a portfolio question…" required><button type="submit">Send</button></form></dialog>
 <script type="application/json" id="profileData">{"name": "Michael Alden Gomez A.", "bio": "IT undergraduate at Sathyabama Institute of Science and Technology, passionate about data science, Python, and cloud technologies. Certified across 8 industry courses — building real skills for a data-driven world.", "education": {"name": "Sathyabama Institute of Science and Technology", "degree": "Bachelor of Technology — Information Technology", "location": "Chennai, India", "years": "2024 – 2028"}, "skills": [{"group": "Programming languages", "tags": ["Python", "C Programming", "SQL"]}, {"group": "Office tools", "tags": ["Microsoft Excel", "Microsoft Word", "PowerPoint"]}, {"group": "Databases", "tags": ["SQL", "Relational Databases", "MongoDB"]}, {"group": "Other", "tags": ["Data Analysis", "Cloud Fundamentals", "MATLAB"]}], "experience": [{"role": "Full Stack Development Intern", "company": "Thiranex", "type": "Full Stack Development", "meta": ["01 September 2026 — 30 September 2026", "India", "1 Month · Verified Certificate · THX-SEP0126-422"], "description": "Successfully completed an internship in Full Stack Development at Thiranex from 01 September 2026 to 30 September 2026.", "tags": ["Full Stack Development", "Thiranex", "Internship", "Verified Certificate"], "pdf": "Thiranex_Full_Stack_Development_Internship_Certificate.pdf", "linkText": "View Thiranex Certificate"}, {"role": "Data Analytics Intern", "company": "Codec Technologies Pvt. Ltd.", "type": "Online Internship", "meta": ["16 April 2026 — 16 May 2026", "India", "1 Month · AICTE & ICAC Approved"], "description": "Completed an online internship gaining practical industry experience. Applied academic knowledge in a professional setting, developing real-world skills in technology and problem-solving through a remote, hands-on program.", "tags": ["Data Analytics", "Python", "SQL", "AICTE Approved"], "pdf": "Internship_Certificate.pdf", "linkText": "View Internship Certificate"}], "certificates": [{"name": "Python for Data Science", "issuer": "Reliance Foundation", "pdf": "python_certificate.pdf"}, {"name": "Python 101 for Data Science", "issuer": "IBM", "pdf": "IBM_PY0101EN_Certificate.pdf"}, {"name": "Data Analysis with Python", "issuer": "IBM", "pdf": "IBM_DA0101EN_Certificate.pdf"}, {"name": "SQL and Relational Databases 101", "issuer": "IBM", "pdf": "IBM_DB0101EN_Certificate.pdf"}, {"name": "Prompt Engineering for Everyone", "issuer": "IBM", "pdf": "IBM_AI0117EN_Certificate.pdf"}, {"name": "Introduction to Cloud", "issuer": "IBM", "pdf": "IBM_CC0101EN_Certificate.pdf"}, {"name": "Excel, Word & PowerPoint — with Honours", "issuer": "Coursera", "pdf": "Coursera_36839D7M54YR.pdf"}, {"name": "Organize Tabular Data in MATLAB", "issuer": "MathWorks", "pdf": "44120001_Michael_Alden_Gomez_A.pdf"}], "activities": [{"name": "Innovation Unbound 2026 · VIT Chennai", "description": "Around 1,500 people registered for Innovation Unbound. Our team was one of roughly 100 selected from more than 400 teams for the 24-hour hackathon at VIT Chennai."}, {"name": "AION 2026 · National Inter-College AI Hackathon", "description": "As a student at Sathyabama Institute of Science and Technology, I participated in AION 2026 (Artificial Intelligence Open Network), a national AI hackathon organised by the Department of Mathematical Studies at SIMATS Engineering in Chennai."}, {"name": "Techno Summit 2024", "description": "I took part in the Coding Challenge at Techno Summit 2024, held at Sathyabama Institute of Science and Technology on 3–4 October."}], "languages": ["English", "Tamil"], "interests": ["AI & emerging tech", "Cricket", "Music", "Documentaries", "Problem solving"], "contactDescription": "I'm always open to new opportunities, collaborations, or just a good conversation about tech.", "contacts": [{"text": "alden.agnel06@gmail.com", "href": "mailto:alden.agnel06@gmail.com"}, {"text": "+91 98401 28270", "href": "tel:+919840128270"}, {"text": "LinkedIn", "href": "https://www.linkedin.com/in/alden-gomez-169864314"}, {"text": "View Resume", "href": "Michael_Alden_Resume.pdf"}]}</script>
@@ -791,6 +883,27 @@ $$('[data-event]').forEach(b=>b.onclick=()=>openDialog($('#'+b.dataset.event+'Di
 $('#summitOpen').onclick=()=>openDialog($('#summitDialog'));
 $('#vitOpen').onclick=()=>openDialog($('#vitDialog'));
 $('#aionOpen').onclick=()=>openDialog($('#aionDialog'));
+const resumeSheet=$('#resumeSheet'),resumeZoom=$('#resumeZoom');
+function setResumeZoom(zoom){
+  resumeSheet.classList.toggle('zoom',zoom);
+  resumeZoom.setAttribute('aria-pressed',String(zoom));
+  resumeZoom.textContent=zoom?'Fit width':'Zoom in';
+}
+resumeZoom.onclick=()=>setResumeZoom(!resumeSheet.classList.contains('zoom'));
+$('#resumePage').onerror=()=>{
+  $('#resumePage').hidden=true;
+  const text=resumeSheet.querySelector('.resume-transcript');
+  text.className='';
+  text.style.cssText='padding:20px;white-space:pre-line;color:#161616';
+  resumeZoom.hidden=true;
+};
+$$('a[data-resume]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof $('#resumeDialog').showModal!=='function')return;
+  setResumeZoom(false);
+  openDialog($('#resumeDialog'));
+  e.preventDefault();
+  resumeSheet.scrollTo(0,0);
+}));
 function showPdf(title,url){$('#pdfTitle').textContent=title;$('#pdfFrame').src=url;$('#pdfExternal').href=url;openDialog($('#pdfDialog'))}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-pdf]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();showPdf(a.dataset.pdf,a.getAttribute('href'))}const close=e.target.closest('[data-close]');if(close)close.closest('dialog').close()});
 $('#pdfDialog').addEventListener('close',()=>{$('#pdfFrame').src='about:blank'});
