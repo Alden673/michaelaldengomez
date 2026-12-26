@@ -80,6 +80,7 @@ app.get('/api/health', (request, response) => {
 });
 
 // API routes
+app.post('/api/ask', require('./ask'));
 app.use('/api/profile', profileRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/projects', projectRoutes);
