@@ -39,7 +39,7 @@ async function connectDatabase() {
 
   if (!dbConnectionPromise) {
     dbConnectionPromise = mongoose.connect(
-      process.env.MONGODB_URI
+      process.env.MONGODB_URI.trim(), { serverSelectionTimeoutMS: 5000 }
     );
   }
 
@@ -51,6 +51,16 @@ async function connectDatabase() {
   }
 }
 
+// Profile answers remain available when MongoDB is offline.
+app.post('/api/ask', async (req, res) => {
+  try {
+    await connectDatabase();
+  } catch {
+    res.locals.profileOnly = true;
+  }
+  return require('./ask')(req, res);
+});
+
 // Connect to MongoDB for API requests
 app.use('/api', async (request, response, next) => {
   try {
@@ -59,11 +69,12 @@ app.use('/api', async (request, response, next) => {
   } catch (error) {
     console.error(
       'MongoDB connection failed:',
-      error.message
+      error.name
     );
 
     response.status(503).json({
-      error: 'Database connection failed'
+      error: 'Database connection failed',
+      ...(request.path === '/health' ? { status: !/^mongodb(\+srv)?:\/\//.test(process.env.MONGODB_URI?.trim() || '') ? 'configuration' : error.code === 18 || error.code === 8000 ? 'authentication' : 'unavailable' } : {})
     });
   }
 });
@@ -80,7 +91,7 @@ app.get('/api/health', (request, response) => {
 });
 
 // API routes
-app.post('/api/ask', require('./ask'));
+
 app.use('/api/profile', profileRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/projects', projectRoutes);

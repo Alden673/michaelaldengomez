@@ -139,6 +139,14 @@ async function allowed(req) {
     && await take('day', 86400000, 95);
 }
 
+// A stricter per-instance safety limit during temporary database outages.
+let minute = 0, used = 0;
+function localAllowance() {
+  const now = Math.floor(Date.now() / 60000);
+  if (now !== minute) { minute = now; used = 0; }
+  return ++used <= 2;
+}
+
 module.exports = async function ask(req, res) {
   res.set('Cache-Control', 'no-store');
   const { question, history = [] } = req.body || {};
@@ -148,10 +156,11 @@ module.exports = async function ask(req, res) {
     return res.status(400).json({ error: 'Invalid question or history' });
   }
   const key = process.env.GROQ_API_KEY?.trim();
-  if (!key) return res.status(503).json({ error: 'Assistant unavailable' });
+  if (!key) return res.status(503).json({ error: 'Assistant not configured' });
   try {
-    if (!await allowed(req)) return res.status(429).json({ error: 'Please try again later' });
-    const projects = await Project.find().sort({ featured: -1, createdAt: -1 })
+    const offline = res.locals?.profileOnly;
+    if (!(offline ? localAllowance() : await allowed(req))) return res.status(429).json({ error: 'Please try again later' });
+    const projects = offline ? [] : await Project.find().sort({ featured: -1, createdAt: -1 })
       .limit(8).select('title technologies description').lean();
     const work = projects.map(p => [p.title?.slice(0,90), p.technologies?.join(', ').slice(0,130), p.description?.slice(0,240)]);
     const messages = [
@@ -169,7 +178,7 @@ module.exports = async function ask(req, res) {
     });
     if (!response.ok) {
       console.warn('Ask Alden provider status', response.status);
-      return res.status(response.status === 429 ? 429 : 503).json({ error: 'Assistant unavailable' });
+      return res.status(response.status === 429 ? 429 : 502).json({ error: 'Assistant unavailable' });
     }
     const answer = (await response.json()).choices?.[0]?.message?.content?.trim();
     if (!answer) throw new Error('Empty reply');
