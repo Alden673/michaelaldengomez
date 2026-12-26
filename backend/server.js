@@ -67,6 +67,9 @@ app.use('/api', async (request, response, next) => {
     await connectDatabase();
     next();
   } catch (error) {
+    if (['GET', 'HEAD'].includes(request.method) && /^\/projects\/?$/i.test(request.path)) {
+      return response.json(require('./projects.json'));
+    }
     console.error(
       'MongoDB connection failed:',
       error.name
@@ -115,3 +118,4 @@ if (!process.env.VERCEL) {
 
 // Export Express app for Vercel
 module.exports = app;
+

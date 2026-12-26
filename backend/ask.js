@@ -171,7 +171,7 @@ module.exports = async function ask(req, res) {
     if (!(offline ? localAllowance() : await allowed(req))) return res.status(429).json({ error: 'Please try again later' });
     const projects = offline ? [] : await Project.find().sort({ featured: -1, createdAt: -1 })
       .limit(8).select('title technologies description').lean();
-    const work = projects.map(p => [p.title?.slice(0,90), p.technologies?.join(', ').slice(0,130), p.description?.slice(0,240)]);
+    const work = (projects.length ? projects : require('./projects.json')).map(p => [p.title?.slice(0,90), p.technologies?.join(', ').slice(0,130), p.description?.slice(0,240)]);
     const messages = [
       { role: 'system', content: `You’re Ask Alden, the friendly AI sidekick on Michael Alden Gomez A’s portfolio. Talk about him as Alden. You can say “I” about yourself, but never pretend to be Alden. Speak directly to the visitor like a warm, witty teammate. Use contractions, everyday words and short sentences. Answer first, usually in 2–3 sentences under 60 words, plain text.
 Match the visitor’s tone. For casual chat, use a playful observation or a light developer pun when it fits. Vary it, skip repeated punchlines, and use at most one emoji. Never tease the visitor or joke at Alden’s expense. For precise questions, dates, contact details, feedback or serious topics, give a warm, straightforward answer without a punchline. Don’t add a sales pitch or a follow-up question to every answer.
@@ -203,3 +203,4 @@ Profile: ` + JSON.stringify(profile) },
     return res.status(503).json({ error: 'Assistant unavailable' });
   }
 };
+

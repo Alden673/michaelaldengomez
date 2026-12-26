@@ -9,12 +9,10 @@ router.get('/', async (request, response) => {
     const projects = await Project.find()
       .sort({ featured: -1, createdAt: -1 });
 
-    response.json(projects);
+    response.json(projects.length ? projects : require('../projects.json'));
   } catch (error) {
     console.error('Error fetching projects:', error.message);
-    response.status(500).json({
-      error: 'Failed to fetch projects'
-    });
+    response.json(require('../projects.json'));
   }
 });
 
