@@ -483,6 +483,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #askMessages .chat-file a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border:1px solid var(--accent);border-radius:9px;font-size:12px;font-weight:600;padding:6px 10px;text-decoration:none}
 #askMessages .chat-file a:first-of-type,#askMessages .chat-file a:hover{background:var(--accent);color:var(--accent-ink)}
 #askMessages .chat-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.project-detail .description{font-size:clamp(1rem,1.1vw,1.1rem);line-height:1.7;max-width:70ch}
 </style>
 </head>
 <body>
@@ -757,7 +758,7 @@ function normalize(p){return {title:String(p.title||''),description:String(p.des
 async function loadProjects(){
  projectState='loading';$('#projectList').setAttribute('aria-busy','true');renderProjects();
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),15000);
- try{const r=await fetch('/api/projects',{headers:{Accept:'application/json'},signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const result=await r.json();if(!Array.isArray(result))throw Error('Invalid result');projects=result.filter(p=>p&&typeof p==='object'&&p.title).map(normalize);projectState='ready';selected=-1;const select=$('#technologyFilter');select.replaceChildren(new Option('All technologies',''));[...new Set(projects.flatMap(p=>p.technologies))].sort().forEach(t=>select.add(new Option(t,t)));const featured=projects.find(p=>p.featured)||projects[0];if(featured){$('#homeProjectTitle').textContent=featured.title;$('#homeProjectDesc').textContent=featured.description.length>180?featured.description.slice(0,177)+'…':featured.description;}else{$('#homeProjectTitle').textContent='No projects published yet';$('#homeProjectDesc').textContent='Check back for future projects.';}}
+ try{const r=await fetch('/api/projects',{headers:{Accept:'application/json'},signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const result=await r.json();if(!Array.isArray(result))throw Error('Invalid result');projects=result.filter(p=>p&&typeof p==='object'&&p.title).map(normalize);projectState='ready';selected=-1;const select=$('#technologyFilter');select.replaceChildren(new Option('All technologies',''));[...new Set(projects.flatMap(p=>p.technologies))].sort().forEach(t=>select.add(new Option(t,t)));const featured=projects.find(p=>p.featured)||projects[0];if(featured){$('#homeProjectTitle').textContent=featured.title;const introText=featured.description.split('\n')[0];$('#homeProjectDesc').textContent=introText.length>180?introText.slice(0,177).replace(/\s+\S*$/,'')+'…':introText;}else{$('#homeProjectTitle').textContent='No projects published yet';$('#homeProjectDesc').textContent='Check back for future projects.';}}
  catch(e){projectState='error';projects=[];selected=-1;$('#homeProjectTitle').textContent='Project explorer';$('#homeProjectDesc').textContent='The live project service is currently unavailable.'}
  finally{clearTimeout(timeout);$('#projectList').setAttribute('aria-busy','false');renderProjects();}
 }

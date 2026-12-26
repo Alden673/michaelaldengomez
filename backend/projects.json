@@ -1,7 +1,7 @@
 [
   {
     "title": "TaskFlow — Task Management Application",
-    "description": "A full-stack task management application with secure JWT authentication, task organization, advanced search and filtering, dashboard analytics, and real-time updates using Socket.IO.",
+    "description": "TaskFlow keeps a personal task list in sync across devices. Mark a task as complete on your phone and the change appears on your laptop without a refresh.\n\nThe dashboard groups tasks by status and priority and highlights overdue work. To plan the day, you can filter for high-priority tasks and sort them by due date. Behind the scenes, Socket.IO delivers live updates, while the Express API checks that each person can access only their own tasks in PostgreSQL.",
     "technologies": [
       "React",
       "Vite",
@@ -20,7 +20,7 @@
   },
   {
     "title": "BlueBlog — Full-Stack Blog Platform",
-    "description": "Publish and edit articles, discuss posts in the comments, and find stories by keyword or category. Authors can manage their own posts and comments through authenticated API routes.",
+    "description": "BlueBlog lets writers publish articles and readers join the discussion. Readers can search by keyword, browse a category and open a post to read or leave comments.\n\nWriters can revise an article after publication, while readers keep control of their own comments. The Express API verifies the signed-in user and checks ownership before allowing edits or deletions to posts and comments.",
     "technologies": [
       "React",
       "Vite",
@@ -40,7 +40,7 @@
   },
   {
     "title": "Instagram Business Intelligence",
-    "description": "AI-powered Instagram analytics and content strategy assistant that analyzes post performance, engagement, reach, content trends, and generates evidence-based strategy insights.",
+    "description": "Instagram Business Intelligence helps creators and small businesses decide what to post next. It reads a CSV of Instagram posts and compares reach and engagement across content formats.\n\nA creator can ask, “Which formats worked best last month?” The app calculates performance metrics from the uploaded data, then gives Gemini those results alongside relevant content strategy guidance. The assistant can explain which posts stood out and suggest a seven-day publishing plan.",
     "technologies": [
       "React",
       "TypeScript",
@@ -57,7 +57,7 @@
   },
   {
     "title": "Python Weather App",
-    "description": "A command-line weather application that fetches real-time weather information for cities around the world using the OpenWeatherMap API.",
+    "description": "Python Weather App brings current weather reports to the terminal. Enter a city name to see the temperature in Celsius, sky conditions, humidity and wind speed in metres per second.\n\nThe app uses Python’s Requests library to fetch data from OpenWeatherMap and turns the API response into a short, readable report. If the service can’t find a city, the app displays a helpful error message so the user can check the spelling.",
     "technologies": [
       "Python",
       "Requests",
