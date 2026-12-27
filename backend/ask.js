@@ -21,6 +21,32 @@ const profile = {
       ]
     },
     {
+      "group": "Frontend",
+      "tags": [
+        "React",
+        "HTML5",
+        "CSS3",
+        "Vite"
+      ]
+    },
+    {
+      "group": "Backend",
+      "tags": [
+        "Node.js",
+        "Express.js",
+        "Socket.IO"
+      ]
+    },
+    {
+      "group": "AI & Analytics",
+      "tags": [
+        "Gemini API",
+        "Groq",
+        "RAG",
+        "Data Analysis"
+      ]
+    },
+    {
       "group": "Office tools",
       "tags": [
         "Microsoft Excel",
@@ -39,7 +65,6 @@ const profile = {
     {
       "group": "Other",
       "tags": [
-        "Data Analysis",
         "Cloud Fundamentals",
         "MATLAB"
       ]

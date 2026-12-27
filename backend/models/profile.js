@@ -63,9 +63,12 @@ const profile = {
   },
   skills: {
     programming: ['Python', 'C Programming', 'SQL'],
+    frontend: ['React', 'HTML5', 'CSS3', 'Vite'],
+    backend: ['Node.js', 'Express.js', 'Socket.IO'],
+    aiAnalytics: ['Gemini API', 'Groq', 'RAG', 'Data Analysis'],
     officeTools: ['Microsoft Excel', 'Microsoft Word', 'PowerPoint'],
     databases: ['SQL', 'Relational Databases'],
-    other: ['Data Analysis', 'Cloud Fundamentals', 'MATLAB']
+    other: ['Cloud Fundamentals', 'MATLAB']
   },
   internship: {
     role: 'Data Analytics Intern',
