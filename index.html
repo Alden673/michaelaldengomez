@@ -633,6 +633,51 @@ html:has(#caseViewer[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#contactView *,#contactView *:before{animation:none!important;transition:none!important}}
 @media(max-width:850px){#contactView .contact-layout{grid-template-columns:minmax(0,1fr);gap:12px}#contactForm{padding:19px;min-width:0;grid-template-columns:minmax(0,1fr)}.contact-now{font-size:12px}.contact-socials a{font-size:13px;padding:10px 12px;gap:5px}.direct-lines a{font-size:14px}#contactTitle{font-size:clamp(68px,17vw,96px)}}
 </style>
+<style>
+#askDialog[open]{display:flex;flex-direction:column;width:min(455px,calc(100vw - 24px));height:min(650px,calc(100dvh - 40px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 22px 90px #0006}
+#askDialog header{gap:8px;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 72%)}
+.ask-name{display:flex;align-items:center;gap:10px;margin-right:auto}
+#askTitle{font-size:18px;letter-spacing:-.04em}
+.ask-orb,#askLaunch .ask-mark{display:inline-block;flex:none;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 33% 24%,#fff9d8 0%,#ffdb9b 12%,#c68440 38%,#4b2615 65%,#ffca79 85%);box-shadow:inset 0 0 5px #ffe3ac,0 0 15px #ffba5838;animation:orbTurn 9s ease-in-out infinite alternate}
+@keyframes orbTurn{to{transform:rotate(155deg)}}
+#askDialog.responding .ask-orb{animation:orbSpeak .8s ease-in-out infinite alternate}
+@keyframes orbSpeak{to{transform:scale(.83) rotate(100deg);box-shadow:0 0 0 5px #f8c77f24,0 0 22px #fdac5099}}
+#askDialog #recruit,#askDialog #clearAsk,#askMessages .copyAnswer{font-size:12px;line-height:1.3;width:auto;height:auto;background:transparent;color:var(--muted);padding:8px;border:0;white-space:nowrap}
+#askDialog #recruit{border:1px solid var(--line);border-radius:30px;padding:8px 11px}
+#askDialog #recruit[aria-pressed=true],#askForm #dictate[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+#askDialog #askMessages{flex:1;min-height:100px;max-height:none;overscroll-behavior:contain;gap:14px}
+#askMessages .reply,#askMessages .user{font-size:14px;line-height:1.55;padding:12px 14px;max-width:95%;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#askMessages .reply{border-bottom-left-radius:3px}
+#askMessages .user{border-bottom-right-radius:3px}
+#askMessages .copyAnswer{display:block;padding:8px 0 0;color:var(--accent)}
+#askMessages .ask-work{display:flex;align-items:center;gap:10px;width:100%;padding:10px;margin-top:8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-align:left;line-height:1.4;font-size:13px}
+#askMessages .ask-work:hover,#askDialog .ask-chips button:hover{border-color:var(--accent)}
+.ask-work img{width:60px;aspect-ratio:1.4;object-fit:cover;border-radius:4px}
+.ask-work small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.ask-work b{margin-left:auto;color:var(--accent)}
+#askDialog .ask-chips button{font-size:12px;padding:7px 10px;color:var(--ink)}
+#askForm #dictate{display:grid;place-items:center;background:transparent;color:var(--ink);border:1px solid var(--line);width:40px;padding:0}
+#askDialog footer,#askHint{padding:0 15px 12px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;line-height:1.4}
+#askDialog footer small{font-size:11px}
+#askHint button{color:var(--accent);white-space:nowrap}
+#askDialog #clearAsk{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+#askDialog button:disabled{opacity:.6;cursor:wait}
+.motion-off .ask-orb,.motion-off #askLaunch .ask-mark,.motion-off #askDialog.responding .ask-orb{animation:none}
+@media(prefers-reduced-motion:reduce){.ask-orb,#askLaunch .ask-mark,#askDialog.responding .ask-orb{animation:none}}
+@media(max-width:650px){
+#askDialog[open]{inset:auto 8px 8px;width:calc(100% - 16px);max-width:none;max-height:calc(100dvh - 16px)}
+#askDialog header,#askForm{padding:10px;gap:6px}
+#askTitle{font-size:16px}.ask-name{gap:7px}.ask-orb{width:24px;height:24px}
+#askDialog #recruit{font-size:11px;padding:7px}
+#askInput{font-size:16px}
+#askDialog .ask-chips{padding:0 10px 10px}
+}
+@media(max-height:500px){#askDialog .ask-chips{flex-wrap:nowrap;overflow:auto;flex-shrink:0}#askDialog .ask-chips button{white-space:nowrap}}
+#askDialog[open]:has(#askMessages > :only-child){height:auto}
+#askDialog #askMessages:has(> :only-child){flex:none;min-height:0}
+#askForm #dictate[hidden],#askHint[hidden]{display:none}
+@media(max-height:500px){#askDialog #askMessages:has(> :only-child){flex:1;min-height:65px}}
+</style>
 </head>
 <body>
 <div id="intro" class="intro" hidden><canvas id="sky" aria-hidden="true"></canvas><div class="prologue">Michael <i>Alden</i></div><button id="skipIntro">Skip intro ↗</button></div>
@@ -770,7 +815,7 @@ html:has(#caseViewer[open]){overflow:hidden}
   </main>
   <footer class="footer"><span>© 2026 Michael Alden Gomez A.</span><span>Chennai, India</span><a href="#about">Back to overview ↑</a></footer>
 </div>
-<button class="ask-launch" id="askLaunch" aria-label="Ask Alden" type="button"><span class="ask-mark">a·</span> Ask Alden <span>↗</span></button>
+<button class="ask-launch" id="askLaunch" aria-label="Ask Alden" type="button"><span class="ask-mark" aria-hidden="true"></span> Ask Alden <span>↗</span></button>
 <dialog id="commandDialog" class="command-dialog" aria-label="Search portfolio"><div class="dialog-search"><input id="commandInput" type="search" aria-label="Search portfolio" placeholder="Search anything…"><button type="button" data-close aria-label="Close search">×</button></div><div id="commandResults" class="command-results"></div><div class="dialog-footer">↑ ↓ Navigate · Enter Open · Esc Close</div></dialog>
 <dialog id="caseViewer" aria-labelledby="caseCaption">
 <div class="shot-toolbar"><h2 id="caseCaption" aria-live="polite">Project screenshots</h2>
@@ -779,7 +824,17 @@ html:has(#caseViewer[open]){overflow:hidden}
 <button class="shot-control" data-close type="button" aria-label="Close gallery" autofocus>×</button></div>
 <img id="caseImage" alt=""></dialog>
 <dialog id="pdfDialog" class="pdf-dialog" aria-labelledby="pdfTitle"><header><h2 id="pdfTitle">Certificate</h2><div><a id="pdfExternal" href="#" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><button type="button" data-close aria-label="Close PDF">×</button></div></header><iframe id="pdfFrame" src="about:blank" title="Certificate PDF preview"></iframe><p class="dialog-footer">If the preview cannot load, use Open PDF.</p></dialog>
-<dialog id="askDialog" class="ask-dialog" aria-labelledby="askTitle"><header><div><h2 id="askTitle">Ask Alden</h2><p>AI replies use Groq with your question and up to two prior exchanges. AI can make mistakes. Keep private details out.</p></div><button type="button" data-close aria-label="Close assistant">×</button></header><div id="askMessages" role="log" aria-live="polite"><p class="reply">Hey! 👋 I’m Alden’s AI sidekick. I’d shake your hand, but I’m a chat bubble. Want to hear about his projects or internships?</p></div><div class="ask-chips"><button type="button">Skills?</button><button type="button">Internships?</button><button type="button">Projects?</button><button type="button">Open to work?</button><button type="button">Tell me a joke</button></div><form id="askForm"><input id="askInput" aria-label="Ask a question" maxlength="250" placeholder="Ask a portfolio question…" required><button type="submit">Send</button></form></dialog>
+<dialog id="askDialog" class="ask-dialog" aria-labelledby="askTitle">
+<header><div class="ask-name"><i class="ask-orb" aria-hidden="true"></i><h2 id="askTitle">Ask Alden</h2></div><button type="button" id="recruit" aria-pressed="false">Recruiter mode</button><button type="button" data-close aria-label="Close assistant">×</button></header>
+<div id="askMessages" role="log" aria-label="Conversation" aria-live="polite"></div>
+<div class="ask-chips" role="group" aria-label="Suggested questions"></div>
+<div id="askHint" role="status" hidden></div>
+<form id="askForm"><input id="askInput" aria-label="Ask a question" maxlength="250" placeholder="Ask about Alden…" required>
+<button type="button" id="dictate" aria-label="Voice input" aria-pressed="false" title="Voice input" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></button>
+<button type="submit">Send</button></form>
+<footer><small>Groq may receive your question and two prior exchanges. AI can make mistakes. Avoid private details.</small><button type="button" id="clearAsk">Clear chat</button></footer>
+</dialog>
+
 <script type="application/json" id="profileData">{"name": "Michael Alden Gomez A.", "bio": "IT undergraduate at Sathyabama Institute of Science and Technology, passionate about data science, Python, and cloud technologies. Certified across 8 industry courses — building real skills for a data-driven world.", "education": {"name": "Sathyabama Institute of Science and Technology", "degree": "Bachelor of Technology — Information Technology", "location": "Chennai, India", "years": "2024 – 2028"}, "skills": [{"group": "Programming languages", "tags": ["Python", "C Programming", "SQL"]}, {"group": "Frontend", "tags": ["React", "HTML5", "CSS3", "Vite"]}, {"group": "Backend", "tags": ["Node.js", "Express.js", "Socket.IO"]}, {"group": "AI & Analytics", "tags": ["Gemini API", "Groq", "RAG", "Data Analysis"]}, {"group": "Office tools", "tags": ["Microsoft Excel", "Microsoft Word", "PowerPoint"]}, {"group": "Databases", "tags": ["SQL", "Relational Databases", "MongoDB"]}, {"group": "Other", "tags": ["Cloud Fundamentals", "MATLAB"]}], "experience": [{"role": "Full Stack Development Intern", "company": "Thiranex", "type": "Full Stack Development", "meta": ["01 September 2026 — 30 September 2026", "India", "1 Month · Verified Certificate · THX-SEP0126-422"], "description": "Successfully completed an internship in Full Stack Development at Thiranex from 01 September 2026 to 30 September 2026.", "tags": ["Full Stack Development", "Thiranex", "Internship", "Verified Certificate"], "pdf": "Thiranex_Full_Stack_Development_Internship_Certificate.pdf", "linkText": "View Thiranex Certificate"}, {"role": "Data Analytics Intern", "company": "Codec Technologies Pvt. Ltd.", "type": "Online Internship", "meta": ["16 April 2026 — 16 May 2026", "India", "1 Month · AICTE & ICAC Approved"], "description": "Completed an online internship gaining practical industry experience. Applied academic knowledge in a professional setting, developing real-world skills in technology and problem-solving through a remote, hands-on program.", "tags": ["Data Analytics", "Python", "SQL", "AICTE Approved"], "pdf": "Internship_Certificate.pdf", "linkText": "View Internship Certificate"}], "certificates": [{"name": "Python for Data Science", "issuer": "Reliance Foundation", "pdf": "python_certificate.pdf"}, {"name": "Python 101 for Data Science", "issuer": "IBM", "pdf": "IBM_PY0101EN_Certificate.pdf"}, {"name": "Data Analysis with Python", "issuer": "IBM", "pdf": "IBM_DA0101EN_Certificate.pdf"}, {"name": "SQL and Relational Databases 101", "issuer": "IBM", "pdf": "IBM_DB0101EN_Certificate.pdf"}, {"name": "Prompt Engineering for Everyone", "issuer": "IBM", "pdf": "IBM_AI0117EN_Certificate.pdf"}, {"name": "Introduction to Cloud", "issuer": "IBM", "pdf": "IBM_CC0101EN_Certificate.pdf"}, {"name": "Excel, Word & PowerPoint — with Honours", "issuer": "Coursera", "pdf": "Coursera_36839D7M54YR.pdf"}, {"name": "Organize Tabular Data in MATLAB", "issuer": "MathWorks", "pdf": "44120001_Michael_Alden_Gomez_A.pdf"}], "activities": [{"name": "Innovation Unbound 2026 · VIT Chennai", "description": "Around 1,500 people registered for Innovation Unbound. Our team was one of roughly 100 selected from more than 400 teams for the 24-hour hackathon at VIT Chennai."}, {"name": "AION 2026 · National Inter-College AI Hackathon", "description": "As a student at Sathyabama Institute of Science and Technology, I participated in AION 2026 (Artificial Intelligence Open Network), a national AI hackathon organised by the Department of Mathematical Studies at SIMATS Engineering in Chennai."}, {"name": "Techno Summit 2024", "description": "I took part in the Coding Challenge at Techno Summit 2024, held at Sathyabama Institute of Science and Technology on 3–4 October."}], "languages": ["English", "Tamil"], "interests": ["AI & emerging tech", "Cricket", "Music", "Documentaries", "Problem solving"], "contactDescription": "I'm always open to new opportunities, collaborations, or just a good conversation about tech.", "contacts": [{"text": "alden.agnel06@gmail.com", "href": "mailto:alden.agnel06@gmail.com"}, {"text": "+91 98401 28270", "href": "tel:+919840128270"}, {"text": "LinkedIn", "href": "https://www.linkedin.com/in/alden-gomez-169864314"}, {"text": "View Resume", "href": "Michael_Alden_Resume.pdf"}]}</script>
 <script>'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1344,14 +1399,109 @@ function renderChatReply(reply,text,resources) {
 
 const askHistory = [];
 let asking = false;
+const assistant=$('#askDialog'),chatLog=$('#askMessages'),askHint=$('#askHint'),mic=$('#dictate');
+let recruiter=false,requestId=0,pendingAsk=null,recognition=null;
+const tour=['Skills','Internships','Projects','Open to work?','Tell me a joke'];
+const hiring=['Skills','Internships','Projects','Résumé','Contact'];
+function suggestions(list){
+ const group=$('.ask-chips');
+ group.replaceChildren();
+ for(const text of new Set(recruiter?[...hiring,...list.slice(0,1)]:list)){
+  const b=node('button','',text); b.type='button';b.onclick=()=>ask(text);group.append(b);
+ }
+}
+function followUps(q,result){
+ const topic=q.toLowerCase();
+ if(/joke/.test(topic))return ['Another joke','Projects','Skills'];
+ if(/résumé|resume|contact|email|open to work/.test(topic))return ['Contact','Résumé','Internships','Projects'].filter(t=>t.toLowerCase()!==topic);
+ if(/project|github|built/.test(topic))return ['Skills','Internships','Résumé'];
+ if(/intern|experience|thiranex|codec/.test(topic))return ['Thiranex certificate','Codec certificate','Projects','Résumé'];
+ if(/skill|tech|python|sql/.test(topic))return ['Projects','Internships','Certifications'];
+ if(/hackathon|vit chennai|aion/i.test(result))return ['Activities','Projects','Résumé'];
+ if(/internship|thiranex|codec/i.test(result))return ['Internships','Projects','Contact'];
+ return ['Projects','Skills','Résumé','Contact','Tell me a joke'];
+}
+function welcome(){
+ chatLog.replaceChildren(node('p','reply','Hi, I’m Alden’s AI sidekick. I can show you his work, find his résumé or tell a programming joke. Two of those are genuinely useful.'));
+ suggestions(tour);
+}
+function hint(text=''){askHint.textContent=text;askHint.hidden=!text}
+function busy(state){
+ asking=state;assistant.classList.toggle('responding',state);
+ chatLog.setAttribute('aria-busy',String(state));
+ $('#askInput').readOnly=state;
+ $$('#askForm button,.ask-chips button,#recruit').forEach(b=>b.disabled=state);
+}
+function addActions(reply,q,result){
+ const text=reply.textContent;
+ const cards=projects.filter(p=>/\b(projects?|portfolio work|work samples?|github)\b/i.test(q)||[p.title.split(' — ')[0],studyFor(p)?.id,p.githubUrl].some(key=>key&&key.length>3&&(q+' '+result).toLowerCase().includes(key.toLowerCase())));
+ const destinations=new Set([...reply.querySelectorAll('a')].map(a=>a.href));
+ for(const p of cards){
+  const b=node('button','ask-work');b.type='button';
+  const study=studyFor(p);
+  if(study){const img=new Image();img.alt='';img.src=shotPath(study,0);img.onerror=()=>img.remove();b.append(img)}
+  const title=node('span','',p.title.split(' — ')[0]);title.append(node('small','',p.technologies.slice(0,3).join(' · ')));
+  b.append(title,node('b','','↗'));
+  b.onclick=()=>{assistant.close();openProject(projects.indexOf(p))};
+  reply.append(b);
+  if(p.githubUrl)destinations.add(p.githubUrl);
+ }
+ const copy=node('button','copyAnswer','Copy reply');
+ copy.type='button';
+ const content=[reply.firstChild.textContent||text,...destinations].join('\n');
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(content);copy.textContent='Copied ✓';setTimeout(()=>copy.textContent='Copy reply',1800)}
+  catch{const r=document.createRange();r.selectNodeContents(reply);window.getSelection().removeAllRanges();window.getSelection().addRange(r);hint('Reply selected. Use your device’s Copy command.')}
+ };
+ reply.append(copy);
+}
+$('#recruit').onclick=()=>{
+ recruiter=!recruiter;$('#recruit').setAttribute('aria-pressed',String(recruiter));
+ suggestions(recruiter?hiring:tour);
+ hint(recruiter?'Recruiter mode · Choose a shortcut for a quick overview.':'');
+};
+function stopVoice(){
+ const session=recognition;recognition=null;
+ if(session){session.onend=session.onerror=session.onresult=null;session.abort()};mic.setAttribute('aria-pressed','false');mic.setAttribute('aria-label','Voice input');
+}
+$('#clearAsk').onclick=()=>{
+ requestId++;pendingAsk?.abort();stopVoice();hint();askHistory.length=0;
+ $('#askInput').value='';busy(false);welcome();$('#askInput').focus();
+};
+assistant.addEventListener('close',()=>{stopVoice();hint()});
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Recognition && window.isSecureContext){
+ mic.hidden=false;
+ mic.onclick=()=>{
+  if(recognition){stopVoice();hint();return}
+  hint('Your browser may send audio to its speech service. Review the text before sending.');
+  const start=node('button','','Start mic');start.type='button';askHint.append(start);
+  start.onclick=()=>{
+   try{
+    const session=recognition=new Recognition();
+    session.lang='en-IN';session.continuous=false;session.interimResults=false;
+    mic.setAttribute('aria-pressed','true');mic.setAttribute('aria-label','Cancel voice input');
+    hint('Listening… Tap the microphone to cancel.');
+    session.onresult=e=>{
+     if(session!==recognition)return;
+     const input=$('#askInput');
+     input.value=(input.value+' '+e.results[0][0].transcript).trim().slice(0,250);
+     stopVoice();hint('Review your question, then press Send.');input.focus();
+    };
+    session.onerror=()=>{if(session===recognition){stopVoice();hint('Voice input unavailable. Check microphone permissions or type instead.')}};
+    session.onend=()=>{if(session===recognition){stopVoice();hint('No speech detected. Try again or type your question.')}};
+    session.start();
+   }catch{stopVoice();hint('Voice input unavailable. Please type instead.')}
+  };
+ };
+}
+welcome();
+
 async function ask(q) {
   q=q.trim();
-  if (!q || asking) return;
-  asking=true;
-  const log=$('#askMessages'), input=$('#askInput');
-  const buttons=$$('#askForm button,.ask-chips button');
-  buttons.forEach(b=>b.disabled=true);
-  input.readOnly=true;
+  if(!q||asking)return;
+  stopVoice();hint();busy(true);
+  const ticket=++requestId,log=chatLog;
   const reply=node('p','reply','Thinking…');
   log.append(node('p','user',q),reply);
   log.scrollTop=log.scrollHeight;
@@ -1359,14 +1509,23 @@ async function ask(q) {
   const pulse=setInterval(()=>{
     if(!motionDisabled) reply.textContent='Thinking'+'.'.repeat(++dots%3+1);
   },400);
-  const ctrl=new AbortController();
+  const ctrl=pendingAsk=new AbortController();
   const timer=setTimeout(()=>ctrl.abort(),16000);
   let result;
   const resources=requestedResources(q);
   const direct=(resources.files.length || resources.methods.length) &&
     !/\b(why|when|explain|summarize|summarise|describe|skills|experience|projects|compare|review|write|what did|what does)\b/i.test(q);
   try {
-    if (direct) {
+    if (/^projects\??$/i.test(q)&&projects.length) {
+      result='Pick a project to see how Alden built it.';
+    } else if (/^skills\??$/i.test(q)) {
+      result=profile.skills.filter(g=>/frontend|backend|analytics|programming/i.test(g.group)).map(g=>g.group+' · '+g.tags.join(', ')).join('\n\n');
+    } else if (/^internships?\??$/i.test(q)) {
+      result=answer(q);
+    } else if (/^open to work\??$/i.test(q)){
+      result='Yes! Alden is open to internships and collaborations. Send him a message with the role and what you’re building.';
+      resources.methods=chatContacts;
+    } else if (direct) {
       result=resources.methods.length ? 'Here’s how to reach Alden!' : 'Here you go!';
     } else if (/^(?:tell me a joke|another joke|one more joke)[.!?]*$/i.test(q) ||
         (/^(?:another|another one|one more)[.!?]*$/i.test(q) && chatJokes.includes(askHistory.at(-1)?.answer))) {
@@ -1385,29 +1544,27 @@ async function ask(q) {
     clearInterval(pulse);
     clearTimeout(timer);
   }
+  if(ticket!==requestId)return;
+  pendingAsk=null;
   askHistory.push({question:q,answer:result.slice(0,600)});
   if(askHistory.length>2)askHistory.shift();
-  log.setAttribute('aria-busy','true');
-  if(!motionDisabled) {
-    const words=result.split(/(\s+)/);
-    const step=Math.max(4,Math.ceil(words.length/32));
-    for(let i=step;i<words.length&&!motionDisabled&&$('#askDialog').open;i+=step){
-      reply.textContent=words.slice(0,i).join('');
+  if(!motionDisabled){
+    const chars=Array.from(result),step=Math.max(2,Math.ceil(chars.length/44));
+    for(let i=step;i<chars.length&&!motionDisabled&&assistant.open&&ticket===requestId;i+=step){
+      reply.textContent=chars.slice(0,i).join('');
       log.scrollTop=log.scrollHeight;
-      await new Promise(resolve=>setTimeout(resolve,30));
+      await new Promise(resolve=>setTimeout(resolve,24));
     }
   }
+  if(ticket!==requestId)return;
   renderChatReply(reply,result,resources);
-  log.removeAttribute('aria-busy');
+  addActions(reply,q,result);
+  suggestions(followUps(q,result));
+  busy(false);
   log.scrollTop=log.scrollHeight;
   if(reply.offsetHeight>log.clientHeight) log.scrollTop+=reply.getBoundingClientRect().top-log.getBoundingClientRect().top-10;
-  input.readOnly=false;
-  buttons.forEach(b=>b.disabled=false);
-  asking=false;
 }
-
-$('#askForm').onsubmit=e=>{e.preventDefault();ask($('#askInput').value);$('#askInput').value=''};$$('.ask-chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
-
+$('#askForm').onsubmit=e=>{e.preventDefault();if(!asking){ask($('#askInput').value);$('#askInput').value=''}};
 function revealContact(){
  stagger('#contactTitle > :not(svg)',{transform:'translateY(24px) rotateX(-24deg)',clipPath:'inset(0 0 100% 0)',filter:'blur(4px)'},20,120,720);
 }
