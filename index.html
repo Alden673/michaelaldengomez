@@ -603,9 +603,11 @@ html:has(#caseViewer[open]){overflow:hidden}
 <style>
 #contactView .contact-layout{padding-top:clamp(24px,4vw,68px);padding-bottom:70px;align-items:start}
 .contact-intro{position:relative;isolation:isolate;min-width:0}
-.contact-dust{position:absolute;inset:0 0 30%;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 68% 40%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 65%)}
-.contact-dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px var(--accent);opacity:.45;animation:contactFloat 10s ease-in-out infinite alternate}
-@keyframes contactFloat{from{transform:translateY(30px);opacity:.1}to{transform:translate(14px,-40px);opacity:.7}}
+#contactTitle{position:relative;isolation:isolate}
+.contact-wave{position:absolute;right:0;top:-6%;width:66%;height:108%;pointer-events:none;z-index:-1;color:var(--accent);mask-image:linear-gradient(90deg,transparent,black 48%,black 82%,transparent)}
+.contact-wave path{transform-origin:center;animation:ribbonFlow 6s ease-in-out infinite alternate}
+@keyframes ribbonFlow{from{transform:translateY(-5px) skewY(-6deg) scaleY(.85)}to{transform:translateY(6px) skewY(6deg) scaleY(1.1)}}
+@media(max-width:520px){.contact-wave{width:57%;height:65%;top:-5%}}
 .contact-now,.contact-now span:first-child,.contact-socials,.contact-socials a,.direct-lines>div{display:flex;align-items:center;gap:10px}
 .contact-now{flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .contact-now span:first-child{color:var(--ink)}
@@ -748,9 +750,8 @@ html:has(#caseViewer[open]){overflow:hidden}
 <section class="view contact-view" id="contactView" data-view="contact" aria-labelledby="contactTitle" hidden>
     <div class="contact-layout">
      <div class="contact-intro">
- <div class="contact-dust" aria-hidden="true"></div>
  <div class="contact-now"><span>Open to opportunities</span><span>Chennai · <time id="chennaiTime">IST</time></span></div>
- <h1 id="contactTitle"><span>Let’s</span> <em>connect.</em></h1>
+ <h1 id="contactTitle"><span>Let’s</span> <em>connect.</em><svg class="contact-wave" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M-15 82 C120 200 175 -58 262 91 S360 190 430 72" opacity="0.46" stroke-width=".85" style="animation-delay:-0.00s"/><path d="M-15 84 C120 194 175 -49 262 93 S360 183 430 73" opacity="0.43" stroke-width=".85" style="animation-delay:-0.23s"/><path d="M-15 86 C120 188 175 -40 262 95 S360 176 430 74" opacity="0.41" stroke-width=".85" style="animation-delay:-0.46s"/><path d="M-15 88 C120 182 175 -31 262 97 S360 169 430 75" opacity="0.38" stroke-width=".85" style="animation-delay:-0.69s"/><path d="M-15 90 C120 176 175 -22 262 99 S360 162 430 76" opacity="0.35" stroke-width=".85" style="animation-delay:-0.92s"/><path d="M-15 92 C120 170 175 -13 262 101 S360 155 430 77" opacity="0.33" stroke-width=".85" style="animation-delay:-1.15s"/><path d="M-15 94 C120 164 175 -4 262 103 S360 148 430 78" opacity="0.30" stroke-width=".85" style="animation-delay:-1.38s"/><path d="M-15 96 C120 158 175 5 262 105 S360 141 430 79" opacity="0.28" stroke-width=".85" style="animation-delay:-1.61s"/><path d="M-15 98 C120 152 175 14 262 107 S360 134 430 80" opacity="0.26" stroke-width=".85" style="animation-delay:-1.84s"/><path d="M-15 100 C120 146 175 23 262 109 S360 127 430 81" opacity="0.23" stroke-width=".85" style="animation-delay:-2.07s"/><path d="M-15 102 C120 140 175 32 262 111 S360 120 430 82" opacity="0.20" stroke-width=".85" style="animation-delay:-2.30s"/><path d="M-15 104 C120 134 175 41 262 113 S360 113 430 83" opacity="0.18" stroke-width=".85" style="animation-delay:-2.53s"/><path d="M-15 106 C120 128 175 50 262 115 S360 106 430 84" opacity="0.20" stroke-width=".85" style="animation-delay:-2.76s"/><path d="M-15 108 C120 122 175 59 262 117 S360 99 430 85" opacity="0.23" stroke-width=".85" style="animation-delay:-2.99s"/><path d="M-15 110 C120 116 175 68 262 119 S360 92 430 86" opacity="0.26" stroke-width=".85" style="animation-delay:-3.22s"/><path d="M-15 112 C120 110 175 77 262 121 S360 85 430 87" opacity="0.28" stroke-width=".85" style="animation-delay:-3.45s"/><path d="M-15 114 C120 104 175 86 262 123 S360 78 430 88" opacity="0.30" stroke-width=".85" style="animation-delay:-3.68s"/><path d="M-15 116 C120 98 175 95 262 125 S360 71 430 89" opacity="0.33" stroke-width=".85" style="animation-delay:-3.91s"/><path d="M-15 118 C120 92 175 104 262 127 S360 64 430 90" opacity="0.35" stroke-width=".85" style="animation-delay:-4.14s"/><path d="M-15 120 C120 86 175 113 262 129 S360 57 430 91" opacity="0.38" stroke-width=".85" style="animation-delay:-4.37s"/><path d="M-15 122 C120 80 175 122 262 131 S360 50 430 92" opacity="0.41" stroke-width=".85" style="animation-delay:-4.60s"/><path d="M-15 124 C120 74 175 131 262 133 S360 43 430 93" opacity="0.43" stroke-width=".85" style="animation-delay:-4.83s"/><path d="M-15 126 C120 68 175 140 262 135 S360 36 430 94" opacity="0.46" stroke-width=".85" style="animation-delay:-5.06s"/><path d="M-15 128 C120 62 175 149 262 137 S360 29 430 95" opacity="0.48" stroke-width=".85" style="animation-delay:-5.29s"/></svg></h1>
  <p>I'm always open to new opportunities, collaborations, or just a good conversation about tech.</p>
  <div class="direct-lines">
  <div><a href="mailto:alden.agnel06@gmail.com">alden.agnel06@gmail.com</a><button type="button" aria-label="Copy email address">Copy</button></div>
@@ -1408,7 +1409,7 @@ async function ask(q) {
 $('#askForm').onsubmit=e=>{e.preventDefault();ask($('#askInput').value);$('#askInput').value=''};$$('.ask-chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
 
 function revealContact(){
- stagger('#contactTitle > *',{transform:'translateY(24px) rotateX(-24deg)',clipPath:'inset(0 0 100% 0)',filter:'blur(4px)'},20,120,720);
+ stagger('#contactTitle > :not(svg)',{transform:'translateY(24px) rotateX(-24deg)',clipPath:'inset(0 0 100% 0)',filter:'blur(4px)'},20,120,720);
 }
 (()=>{
  const time=$('#chennaiTime');
@@ -1416,12 +1417,6 @@ function revealContact(){
  function tick(){time.textContent=clock.format(new Date())+' IST'}
  tick();setInterval(tick,10000);
  document.addEventListener('visibilitychange',tick);
- const dust=$('.contact-dust');
- for(let i=0;i<30;i++){
-  const dot=document.createElement('i');
-  dot.style.cssText='left:'+((i*37)%98)+'%;top:'+((i*71)%100)+'%;animation-delay:-'+(i*3%17)+'s;animation-duration:'+(7+i%8)+'s';
-  dust.append(dot);
- }
  const notice=$('#copyStatus');
  let reset;
  $$('.direct-lines button').forEach(button=>{
