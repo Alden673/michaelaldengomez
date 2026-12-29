@@ -136,7 +136,7 @@ const profile = {
   "contactDescription": "I'm always open to new opportunities, collaborations, or just a good conversation about tech.",
   "contacts": [
     "mailto:alden.agnel06@gmail.com",
-    "https://www.linkedin.com/in/alden-gomez-169864314",
+    "https://www.linkedin.com/in/michael-alden-gomez-a-169864314",
     "Michael_Alden_Resume.pdf"
   ]
 };
