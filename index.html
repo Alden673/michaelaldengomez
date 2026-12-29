@@ -926,6 +926,10 @@ html[data-theme=light] #profileJourney{--gold:#83400f;--line:#1b1b2933}
 body:has(#profileView:not([hidden]) #profileJourney:not([hidden])) #askLaunch{width:44px;height:44px;padding:0;min-width:0;justify-content:center;font-size:0;gap:0;right:8px;bottom:10px}
 body:has(#profileView:not([hidden]) #profileJourney:not([hidden])) #askLaunch span:last-child{display:none}
 @media(max-width:760px){.profile-tabs{flex-wrap:wrap;gap:0 6px}.profile-tabs a{padding:11px 6px}}
+</style><style>
+@media(max-width:850px){
+ body:has(#contactView:not([hidden])) #askLaunch.ask-launch{position:static;display:flex;width:fit-content;margin:0 auto 24px;padding:7px 16px;gap:8px;font-size:14px;height:auto}
+}
 </style></head>
 <body>
 <div id="intro" class="intro" hidden>
@@ -1115,6 +1119,25 @@ body:has(#profileView:not([hidden]) #profileJourney:not([hidden])) #askLaunch sp
  <div class="contact-now"><span>Open to opportunities</span><span>Chennai · <time id="chennaiTime">IST</time></span></div>
  <h1 id="contactTitle"><span>Let’s</span> <em>connect.</em><svg class="contact-wave" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor"><path d="M-15 82 C120 200 175 -58 262 91 S360 190 430 72" opacity="0.46" stroke-width=".85" style="animation-delay:-0.00s"/><path d="M-15 84 C120 194 175 -49 262 93 S360 183 430 73" opacity="0.43" stroke-width=".85" style="animation-delay:-0.23s"/><path d="M-15 86 C120 188 175 -40 262 95 S360 176 430 74" opacity="0.41" stroke-width=".85" style="animation-delay:-0.46s"/><path d="M-15 88 C120 182 175 -31 262 97 S360 169 430 75" opacity="0.38" stroke-width=".85" style="animation-delay:-0.69s"/><path d="M-15 90 C120 176 175 -22 262 99 S360 162 430 76" opacity="0.35" stroke-width=".85" style="animation-delay:-0.92s"/><path d="M-15 92 C120 170 175 -13 262 101 S360 155 430 77" opacity="0.33" stroke-width=".85" style="animation-delay:-1.15s"/><path d="M-15 94 C120 164 175 -4 262 103 S360 148 430 78" opacity="0.30" stroke-width=".85" style="animation-delay:-1.38s"/><path d="M-15 96 C120 158 175 5 262 105 S360 141 430 79" opacity="0.28" stroke-width=".85" style="animation-delay:-1.61s"/><path d="M-15 98 C120 152 175 14 262 107 S360 134 430 80" opacity="0.26" stroke-width=".85" style="animation-delay:-1.84s"/><path d="M-15 100 C120 146 175 23 262 109 S360 127 430 81" opacity="0.23" stroke-width=".85" style="animation-delay:-2.07s"/><path d="M-15 102 C120 140 175 32 262 111 S360 120 430 82" opacity="0.20" stroke-width=".85" style="animation-delay:-2.30s"/><path d="M-15 104 C120 134 175 41 262 113 S360 113 430 83" opacity="0.18" stroke-width=".85" style="animation-delay:-2.53s"/><path d="M-15 106 C120 128 175 50 262 115 S360 106 430 84" opacity="0.20" stroke-width=".85" style="animation-delay:-2.76s"/><path d="M-15 108 C120 122 175 59 262 117 S360 99 430 85" opacity="0.23" stroke-width=".85" style="animation-delay:-2.99s"/><path d="M-15 110 C120 116 175 68 262 119 S360 92 430 86" opacity="0.26" stroke-width=".85" style="animation-delay:-3.22s"/><path d="M-15 112 C120 110 175 77 262 121 S360 85 430 87" opacity="0.28" stroke-width=".85" style="animation-delay:-3.45s"/><path d="M-15 114 C120 104 175 86 262 123 S360 78 430 88" opacity="0.30" stroke-width=".85" style="animation-delay:-3.68s"/><path d="M-15 116 C120 98 175 95 262 125 S360 71 430 89" opacity="0.33" stroke-width=".85" style="animation-delay:-3.91s"/><path d="M-15 118 C120 92 175 104 262 127 S360 64 430 90" opacity="0.35" stroke-width=".85" style="animation-delay:-4.14s"/><path d="M-15 120 C120 86 175 113 262 129 S360 57 430 91" opacity="0.38" stroke-width=".85" style="animation-delay:-4.37s"/><path d="M-15 122 C120 80 175 122 262 131 S360 50 430 92" opacity="0.41" stroke-width=".85" style="animation-delay:-4.60s"/><path d="M-15 124 C120 74 175 131 262 133 S360 43 430 93" opacity="0.43" stroke-width=".85" style="animation-delay:-4.83s"/><path d="M-15 126 C120 68 175 140 262 135 S360 36 430 94" opacity="0.46" stroke-width=".85" style="animation-delay:-5.06s"/><path d="M-15 128 C120 62 175 149 262 137 S360 29 430 95" opacity="0.48" stroke-width=".85" style="animation-delay:-5.29s"/></svg></h1>
  <p>I'm always open to new opportunities, collaborations, or just a good conversation about tech.</p>
+ <div id="businessCard"></div>
+ <template id="cardTemplate"><style>.tilt,.deck,.face{width:100%;aspect-ratio:1.86;transform-style:preserve-3d}.tilt{transition:transform .24s ease-out}.deck{position:relative;transition:transform .85s cubic-bezier(.2,.68,.21,1)}.turned{transform:rotateY(180deg)}.face{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;border:1px solid #cb995b99;box-shadow:0 25px 60px #0006}.front{background:#09090e;cursor:pointer;padding:0}.front:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x,5%) var(--y,10%),#ffe6ae24,transparent 43%);pointer-events:none}.back{transform:rotateY(180deg);background:linear-gradient(120deg,#29201b,#08090e 60%);display:flex;align-items:center;justify-content:space-evenly}.back canvas{width:32%;height:auto}.back a{display:block;padding:7px 0;border:0;border-radius:0;background:none;color:#ffd396}.back a:hover{text-decoration:underline}.back b{display:block;margin-bottom:8px}.back div{font-size:clamp(16px,2vw,26px)}canvas{display:block;width:100%}
+:host{display:block;margin:24px 0 18px;max-width:510px;container-type:inline-size}
+*{box-sizing:border-box}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+.stage{perspective:1200px;color:#fffaf0}
+.front{display:block}
+.back a{font:500 clamp(13px,3.5cqw,16px) DM,sans-serif;padding:1.25cqw 0}
+.back b{font:600 clamp(14px,4cqw,22px) DM,sans-serif;margin-bottom:1cqw}
+.back canvas{width:36%;background:#fff8ea;image-rendering:pixelated}
+.back div{max-width:58%}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:15px}
+.tools>*{font:500 14px DM,sans-serif;border-radius:24px;padding:11px 19px;min-height:42px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tools a{background:var(--accent);color:var(--bg)}
+.tools>*:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:host([still]) *{transition:none!important}
+@container(max-width:360px){.tools>*{padding:11px 14px;font-size:13px}.face{border-radius:14px}.back b{font-size:13px}.back a{padding:3px 0}.back div{line-height:1}}
+</style><div class="stage"><div class="tilt"><div class="deck"><button class="face front" aria-label="Michael Alden Gomez A. · Full Stack Development, Data Analytics and AI. Flip to contact details"><canvas id="card" width="1302" height="700"></canvas></button>
+<div class="face back" inert><div><b>Michael Alden Gomez A.</b><a href="mailto:alden.agnel06@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/alden-gomez-169864314" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Alden673" target="_blank" rel="noopener">GitHub ↗</a><a href="https://michaelaldengomez.vercel.app/" target="_blank" rel="noopener">Portfolio ↗</a></div><canvas role="img" id="qr" aria-label="Scan to open my portfolio"></canvas></div></div></div></div><div class="tools"><button type="button" id="flip" aria-pressed="false">Flip card ↻</button><a id="save" download="Michael-Alden-Gomez.vcf">Save contact ↓</a></div></template>
  <div class="direct-lines">
  <div><a href="mailto:alden.agnel06@gmail.com">alden.agnel06@gmail.com</a><button type="button" aria-label="Copy email address">Copy</button></div>
  <div><a href="tel:+919840128270">+91 98401 28270</a><button type="button" aria-label="Copy phone number">Copy</button></div>
@@ -1837,6 +1860,39 @@ const io=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})
 }
 let closeJourney;
 
+function mountBusinessCard(){
+ const host=document.getElementById('businessCard'),root=host.attachShadow({mode:'open'});
+ root.append(document.getElementById('cardTemplate').content.cloneNode(true));
+ const matrix=["0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000111111100010111111110011111110000", "0000100000101001001101111010000010000", "0000101110100111000010010010111010000", "0000101110100010110110100010111010000", "0000101110101111111100110010111010000", "0000100000100010101101111010000010000", "0000111111101010101010101011111110000", "0000000000000111100101101000000000000", "0000101010100101000001001000100100000", "0000000110001010010010101110010010000", "0000100100110011001001101010101110000", "0000001111010001011101001001100100000", "0000011111110000101011111110010110000", "0000001000010010101010001110010010000", "0000100110111010010011000111010110000", "0000000001001101100011011001010100000", "0000101111111111100111001110010110000", "0000010101011010110001101110011010000", "0000101110100100101011001101100110000", "0000010001011000111111011101110100000", "0000101010101001101111001111100000000", "0000000000001010001011011000101110000", "0000111111100011010000011010110110000", "0000100000100101000111101000110000000", "0000101110101111100011001111100110000", "0000101110100111000011110001101110000", "0000101110101001010001110001110010000", "0000100000100110100001011100000100000", "0000111111101010101011011111000110000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000"];
+const $=s=>root.querySelector(s),qr=$('#qr'),n=matrix.length;qr.width=qr.height=n*10;
+const q=qr.getContext('2d');q.fillStyle='#fff8ea';q.fillRect(0,0,n*10,n*10);q.fillStyle='#08090c';matrix.forEach((row,y)=>[...row].forEach((v,x)=>{if(v==='1')q.fillRect(10*x,10*y,10,10)}));
+function art(c){
+const g=c.getContext('2d'),w=c.width,h=c.height;
+g.fillStyle='#08090f';g.fillRect(0,0,w,h);
+let seed=124;function r(){return(seed=seed*16807%2147483647)/2147483647}
+function glow(x,y,s){let a=g.createRadialGradient(x,y,0,x,y,s);['#ffffff','#ffdd9b','#ff99265a','#f58a2218','#fb742000'].forEach((col,i)=>a.addColorStop([0,.04,.18,.46,1][i],col));g.fillStyle=a;g.fillRect(x-s,y-s,2*s,2*s)}
+for(let i=0;i<1200;i++){g.fillStyle='rgba(255,221,172,'+r()*.64+')';g.fillRect(r()*w,r()*h,1.7*r(),1.7*r())}
+g.save();g.translate(1040,330);g.rotate(-.35);let R=191;glow(0,0,R*2.45);
+function ring(side){for(let i=0;i<22;i++){let radius=R*(1.29+i*.039);g.strokeStyle='rgba(255,202,135,'+r()*.51+')';g.lineWidth=.9;g.beginPath();g.ellipse(0,0,radius,radius*.225,0,side*Math.PI,side*Math.PI+Math.PI);g.stroke()}
+for(let i=0;i<1400;i++){let a=(side+r())*Math.PI,d=R*(1.29+r()*.84);g.fillStyle='rgba(255,220,163,'+r()+')';let size=r()**5*2+.55;g.fillRect(d*Math.cos(a),d*.225*Math.sin(a),size,size)}}
+ring(1);let shade=g.createRadialGradient(R*.13,R*.21,0,0,0,R);['#080911','#0e0e15','#23171a','#84502d','#ffd69d'].forEach((col,i)=>shade.addColorStop([0,.72,.93,.988,1][i],col));g.fillStyle=shade;g.beginPath();g.arc(0,0,R,0,7);g.fill();ring(0);glow(-R*.43,-R*.9,R*.82);g.restore();
+function label(t,x,y,f,color='#fffaf1',max=w){g.fillStyle=color;g.font=f;g.fillText(t,x,y,max)}
+const gold='#ffd092';
+label('AG.',75,128,'98px Instrument',gold);label('Michael Alden',70,309,'101px DM');label('Gomez A.',70,462,'164px Instrument',gold);label('Full Stack Development   ·   Data Analytics   ·   AI',76,594,'39px DM');label('CHENNAI, INDIA',78,650,'24px DM',gold)
+}
+Promise.all([document.fonts.load('101px DM'),document.fonts.load('154px Instrument')]).then(()=>art($('#card')),()=>art($('#card')));
+const stage=$('.stage'),deck=$('.deck');
+function flip(){cue('tap');const on=deck.classList.toggle('turned');$('.front').inert=on;$('.back').inert=!on;$('#flip').setAttribute('aria-pressed',String(on));$('#flip').textContent=on?'Show front ↻':'Flip card ↻'}
+$('#flip').onclick=flip;
+$('.front').onclick=()=>{flip();$('.back a').focus({preventScroll:true})};
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&deck.classList.contains('turned')){flip();$('.front').focus({preventScroll:true})}});
+function syncCardMotion(){host.toggleAttribute('still',motionDisabled);if(motionDisabled)$('.tilt').style.transform=''}
+syncCardMotion();
+new MutationObserver(syncCardMotion).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+stage.onpointermove=e=>{if(e.pointerType==='touch'||motionDisabled)return;let box=stage.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;$('.tilt').style.transform='rotateY('+(x-.5)*22+'deg) rotateX('+( .5-y)*18+'deg)';stage.style.setProperty('--x',x*100+'%');stage.style.setProperty('--y',y*100+'%')};stage.onpointerleave=()=>$('.tilt').style.transform='';
+$('#save').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','N:Gomez A.;Michael Alden;;;','FN:Michael Alden Gomez A.','TEL;TYPE=CELL:+919840128270','EMAIL:alden.agnel06@gmail.com','URL:https://michaelaldengomez.vercel.app/','END:VCARD',''].join('\r\n'));
+
+}
 function route(keepScroll=false){
  const hash=location.hash.slice(1);if(hash==='main')return;
  const [view,label,tab]=routes[hash.startsWith("projects/")?"projects":hash]||routes.about;
@@ -1854,6 +1910,7 @@ function route(keepScroll=false){
   $('#profileView').setAttribute('aria-labelledby','profileTitle');
   closeJourney?.();
  }
+ if(view==='contact'&&!$('#businessCard').shadowRoot)mountBusinessCard();
  syncBrief(view==='recruiter');
  document.title=label+' | '+profile.name;
  if(view==='profile'){
