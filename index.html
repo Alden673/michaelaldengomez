@@ -1107,7 +1107,7 @@ async function animatedRoute(){
   route(true);
   const active=$('[data-tab][aria-current="true"]');
   active?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
-  playMotion($('.profile-panel:not([hidden])'),[{opacity:.25,transform:'translate3d('+dir*22+'px,0,0)'},{opacity:1,transform:'none'}],310);
+  playMotion($('.profile-panel:not([hidden])'),[{opacity:.25,transform:'translate3d('+dir*22+'px,0,0)'},{opacity:1,transform:'none'}],520,0,'ease-out');
   return
  }
  routeChanging=true;
@@ -1118,13 +1118,13 @@ async function animatedRoute(){
  passageArt(view,dir);
  const center={transform:'translate3d(0,0,0)',opacity:1};
  const side=sign=>({transform:'translate3d('+sign*dir*8+'%,0,0)',opacity:0});
- const cover=playMotion(curtain,[side(-1),center],165,0,'ease-out');
+ const cover=playMotion(curtain,[side(-1),center],300,0,'ease-out');
  await cover.finished.catch(()=>{});
  if(token!==routeSerial)return;
  routeChanging=false;route();
- playMotion(curtain,[center,side(1)],230,35,'cubic-bezier(.42,0,.45,1)');
+ playMotion(curtain,[center,side(1)],420,280,'cubic-bezier(.42,0,.45,1)');
  const incoming=$('[data-view="'+currentView+'"]');
- playMotion(incoming,[{transform:'translate3d('+dir*22+'px,0,0)',opacity:.65},{transform:'none',opacity:1}],350,45)
+ playMotion(incoming,[{transform:'translate3d('+dir*22+'px,0,0)',opacity:.65},{transform:'none',opacity:1}],620,300,'ease-out')
 }
 function chooseCard(i,button){
  const from=button.querySelector('.card-visual')?.getBoundingClientRect();
@@ -1287,7 +1287,8 @@ function intro(replay=false){
  let revealed=false,done=false;
  panel.hidden=false;workspace.inert=true;stageCanvas.style.opacity='0';
  panel.style.setProperty('--fade',1);
- const start=performance.now(),fallback=setTimeout(stop,2950);
+ const durationMs=4200, timelineEnd=2.76;
+ const start=performance.now(),fallback=setTimeout(stop,durationMs+350);
 
  function stop(){
   if(done)return;
@@ -1313,7 +1314,7 @@ function intro(replay=false){
    screenW=innerWidth;screenH=innerHeight;landing=stageCanvas.getBoundingClientRect()
   }
   if(done||motionDisabled||currentView!=='home'){stop();return}
-  const t=Math.max(0,(now-start)/1000),w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.35,Math.sqrt(460000/(w*h)));
+  const t=Math.max(0,(now-start)/durationMs)*timelineEnd,w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.35,Math.sqrt(460000/(w*h)));
   if(sky.width!==Math.round(w*d)||sky.height!==Math.round(h*d)){sky.width=Math.round(w*d);sky.height=Math.round(h*d)}
   const arrival=1-Math.pow(1-clamp01(t/.82),3),rush=smooth((t-1.16)/.72),dock=smooth((t-1.63)/1.05),fade=smooth((t-2.4)/.34);
   const travel=Math.sin(Math.PI*rush);
@@ -1397,7 +1398,7 @@ function intro(replay=false){
   }
   g.globalAlpha=1;
   if(t>1.87&&!revealed){revealed=true;entrance()}
-  if(t>=2.76)stop();else introTimer=requestAnimationFrame(frame)
+  if(t>=timelineEnd)stop();else introTimer=requestAnimationFrame(frame)
  }
  introTimer=requestAnimationFrame(frame)
 }
