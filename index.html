@@ -826,6 +826,48 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
 #soundSwitch[aria-pressed=true] .quiet,#soundSwitch[aria-pressed=false] .waves{display:none}
 @media(max-width:360px){.topline{padding-inline:7px;gap:4px}.actions{gap:2px}.actions a{padding-inline:5px}}
 #homeTitle em{background-position:33% 50%}
+</style><style>.cosmos{margin-bottom:38px;--solar:#ffcd8b}
+.cos-head,.cos-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cos-head{justify-content:space-between;gap:16px;margin:22px 0}
+.cos-head h2{font:italic 400 clamp(36px,4vw,58px)/1.05 Instrument,serif;letter-spacing:-.025em}
+.cos-head h2 span{color:var(--accent)}
+.cos-filters button,.cos-pause{border-radius:32px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--sans);min-height:42px;padding:8px 16px}
+.cos-filters button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.cos-filters button:hover{border-color:var(--accent)}
+.cos-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(315px,1fr);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cos-map{background:radial-gradient(ellipse at 50% 48%,#673510 0%,#25170f 23%,#100e12 52%,#06070c 82%);display:grid;place-items:center;position:relative;container-type:inline-size;overflow:hidden;min-height:clamp(345px,37vw,550px)}
+.cos-stage{width:min(100%,760px);aspect-ratio:11/8;position:relative;container-type:inline-size}
+.cos-stage canvas,.cos-track{position:absolute;inset:0;width:100%;height:100%}
+.cos-core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:23%;aspect-ratio:1;border-radius:50%;box-shadow:inset 2px 3px 4px #ffe6ae,inset 6px 7px 15px #ec8d3255,0 0 26px #ffa32b47;pointer-events:none}
+.cos-core:before{content:"";position:absolute;top:5%;left:22%;translate:-50% -50%;width:129%;height:2px;background:linear-gradient(90deg,transparent,#ffab5e44,#fff6ce,#ffab5e55,transparent)}
+.cos-core:after{content:"";position:absolute;top:6%;left:23%;translate:-50% -50%;width:50%;aspect-ratio:1;background:radial-gradient(circle,#fff 1%,#fffacc 5%,#ffaf4388 17%,transparent 69%);animation:cos-pulse 4s ease-in-out infinite alternate}
+@keyframes cos-pulse{to{opacity:.6;transform:scale(.74)}}
+.cos-track{transform:rotate(-13deg) scaleY(.69)}
+.cos-arm{position:absolute;inset:0;pointer-events:none;animation:cos-turn 88s linear infinite}
+.cos-anchor{position:absolute;top:50%;left:84%;animation:cos-turn 88s linear infinite reverse}
+@keyframes cos-turn{from{transform:rotate(var(--angle))}to{transform:rotate(calc(360deg + var(--angle)))}}
+.cos-anchor{--angle:0deg}
+.cos-pin{position:absolute;transform:scaleY(1.44927536) rotate(13deg)}
+.cos-pin button{pointer-events:auto;position:absolute;translate:-50% -50%;width:clamp(44px,9.4cqw,68px);aspect-ratio:1;border-radius:50%;border:1px solid #ffe2b35c;background:radial-gradient(circle at 30% 0%,#37312b,#111117 65%);display:grid;place-items:center;color:#ffe5c1;box-shadow:0 5px 20px #0009;transition:scale .28s,border-color .28s}
+.cos-pin svg{width:49%;height:49%;fill:currentColor}
+.cos-pin strong{font:600 clamp(13px,3cqw,22px) var(--sans)}
+.cos-pin span{position:absolute;top:calc(100% + 4px);font:500 clamp(11px,2.1cqw,14px) var(--sans);white-space:nowrap;color:#fff4e4;background:#09090edb;padding:3px 7px;border-radius:6px}
+.cos-pin button[aria-pressed=true]{color:#211202;background:linear-gradient(140deg,#fff2ce,#ffb559);border-color:#fff3d7;box-shadow:0 0 0 5px #ffc47121,0 0 32px #ffac4944}
+.cos-pin button:is(:hover,:focus-visible){scale:1.1;border-color:white;outline:2px solid #ffce96;outline-offset:4px}
+.cos-pause{position:absolute;bottom:12px;right:12px;width:42px;color:#fff0d4;background:#121117;border-color:#ffffff42;padding:0}
+.cos-map.still :is(.cos-arm,.cos-anchor),.cos-map.still .cos-core:after,.cos-track:has(:focus-visible) :is(.cos-arm,.cos-anchor),.motion-off :is(.cos-arm,.cos-anchor),.motion-off .cos-core:after{animation-play-state:paused}
+@media(hover:hover){.cos-track:hover :is(.cos-arm,.cos-anchor){animation-play-state:paused}}
+.motion-off .cos-pause{display:none}
+.cos-info{min-width:0;align-self:center;padding:clamp(22px,3vw,50px)}
+.cos-info h3{font:500 clamp(30px,3vw,46px)/1.12 var(--sans);letter-spacing:-.04em;margin:14px 0}
+.cos-info p:not(.section-label){font-size:16px;line-height:1.65;color:var(--muted);margin-bottom:24px}
+.cos-info a,.cos-info button{display:flex;flex-wrap:wrap;gap:5px 14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);width:100%;padding:14px 0;color:var(--ink);font:500 15px var(--sans);text-align:left;background:none}
+.cos-info small{color:var(--muted);font-size:12px}
+.cos-info a:hover,.cos-info button:hover{color:var(--accent)}
+@media(max-width:820px){.cos-body{grid-template-columns:1fr}.cos-map{min-height:0}.cos-stage{max-width:550px}.cos-filters button{font-size:13px;padding:8px 12px}.cos-info p:not(.section-label){margin-bottom:14px}.cos-info h3{margin:8px 0}}
+@media(max-width:520px){.cos-stage{margin:18px 0 32px}.cos-pause{bottom:6px;right:6px}.cos-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}.cos-body{border-radius:16px}.cos-track{transform:rotate(-13deg) scaleY(.82)}.cos-pin{transform:scaleY(1.2195122) rotate(13deg)}.cos-pin span{padding:2px 3px}.cos-pin button{width:42px}}
+.cos-map{grid-template-columns:100%}
+.cos-map.offscreen :is(.cos-arm,.cos-anchor),.cos-map.offscreen .cos-core:after,.cos-track:active :is(.cos-arm,.cos-anchor){animation-play-state:paused}
 </style></head>
 <body>
 <div id="intro" class="intro" hidden>
@@ -894,7 +936,21 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
       <div class="profile-stripe"><div><h3>Languages spoken</h3><div class="tags"><span class="tag">English</span><span class="tag">Tamil</span></div></div><div><h3>Interests</h3><div class="tags"><span class="tag">AI &amp; emerging tech</span><span class="tag">Cricket</span><span class="tag">Music</span><span class="tag">Documentaries</span><span class="tag">Problem solving</span></div></div></div>
     </div>
     <div id="profileExperience" class="profile-panel" data-panel="experience" hidden><div class="experience-layout"><div class="timeline-index"><button class="experience-selector" type="button" data-experience="0" aria-pressed="true"><small>01 September 2026 — 30 September 2026</small><strong>Full Stack Development Intern</strong><small>Thiranex</small></button><button class="experience-selector" type="button" data-experience="1" aria-pressed="false"><small>16 April 2026 — 16 May 2026</small><strong>Data Analytics Intern</strong><small>Codec Technologies Pvt. Ltd.</small></button></div><div class="experience-detail" id="experienceDetail"><p class="section-label">Full Stack Development</p><h2>Full Stack Development Intern</h2><p class="company">Thiranex</p><div class="experience-meta"><span>01 September 2026 — 30 September 2026</span><span>India</span><span>1 Month · Verified Certificate · THX-SEP0126-422</span></div><p class="description">Successfully completed an internship in Full Stack Development at Thiranex from 01 September 2026 to 30 September 2026.</p><div class="tags"><span class="tag">Full Stack Development</span><span class="tag">Thiranex</span><span class="tag">Internship</span><span class="tag">Verified Certificate</span></div><a class="outline-button" href="Thiranex_Full_Stack_Development_Internship_Certificate.pdf" target="_blank" rel="noopener noreferrer">View Thiranex Certificate ↗</a></div></div></div>
-    <div id="profileSkills" class="profile-panel" data-panel="skills" hidden><div class="toolkit-layout"><div class="skill-row"><h3>Programming languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">C Programming</span><span class="tag">SQL</span></div></div><div class="skill-row"><h3>Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Vite</span></div></div><div class="skill-row"><h3>Backend</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Socket.IO</span></div></div><div class="skill-row"><h3>AI &amp; Analytics</h3><div class="tags"><span class="tag">Gemini API</span><span class="tag">Groq</span><span class="tag">RAG</span><span class="tag">Data Analysis</span></div></div><div class="skill-row"><h3>Office tools</h3><div class="tags"><span class="tag">Microsoft Excel</span><span class="tag">Microsoft Word</span><span class="tag">PowerPoint</span></div></div><div class="skill-row"><h3>Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Relational Databases</span><span class="tag">MongoDB</span></div></div><div class="skill-row"><h3>Other</h3><div class="tags"><span class="tag">Cloud Fundamentals</span><span class="tag">MATLAB</span></div></div></div></div>
+    <div id="profileSkills" class="profile-panel" data-panel="skills" hidden><section class="cosmos" aria-label="Interactive skills">
+ <div class="cos-head"><h2>Skill universe<span>.</span></h2><div class="cos-filters" role="group" aria-label="Skill category"></div></div>
+ <div class="cos-body">
+  <div class="cos-map">
+   <div class="cos-stage">
+    <canvas width="1100" height="800" aria-hidden="true"></canvas>
+    <div class="cos-core" aria-hidden="true"></div>
+    <div class="cos-track" role="group" aria-label="Choose a skill"></div>
+   </div>
+   <button class="cos-pause" type="button" title="Pause orbit" aria-label="Pause orbit">Ⅱ</button>
+  </div>
+  <div class="cos-info" aria-live="polite" aria-atomic="true"></div>
+ </div>
+</section>
+<div class="toolkit-layout"><div class="skill-row"><h3>Programming languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">C Programming</span><span class="tag">SQL</span></div></div><div class="skill-row"><h3>Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Vite</span></div></div><div class="skill-row"><h3>Backend</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Socket.IO</span></div></div><div class="skill-row"><h3>AI &amp; Analytics</h3><div class="tags"><span class="tag">Gemini API</span><span class="tag">Groq</span><span class="tag">RAG</span><span class="tag">Data Analysis</span></div></div><div class="skill-row"><h3>Office tools</h3><div class="tags"><span class="tag">Microsoft Excel</span><span class="tag">Microsoft Word</span><span class="tag">PowerPoint</span></div></div><div class="skill-row"><h3>Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Relational Databases</span><span class="tag">MongoDB</span></div></div><div class="skill-row"><h3>Other</h3><div class="tags"><span class="tag">Cloud Fundamentals</span><span class="tag">MATLAB</span></div></div></div></div>
     <div id="profileCredentials" class="profile-panel" data-panel="credentials" hidden><div class="credential-header"><label class="search-field"><span>⌕</span><input type="search" id="certSearch" aria-label="Search certificates" placeholder="Find a certificate"></label><p class="small-muted" id="certCount" role="status">8 credentials</p></div><div id="certFilters" role="group" aria-label="Filter certificates by topic"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">AI</button><button type="button" aria-pressed="false">Data Science</button><button type="button" aria-pressed="false">Cloud</button><button type="button" aria-pressed="false">Programming</button><button type="button" aria-pressed="false">Productivity</button></div>
 <div class="cert-shelf"><div id="certList">
 <div class="cert-item"><button type="button" class="cert-pick" data-index="0" data-categories="Data Science|Programming" aria-pressed="false" aria-controls="certFrame"><span class="cert-mark"><img src="data:image:png;base64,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" alt=""></span><span><strong>Python for Data Science</strong><small>Reliance Foundation</small></span><i aria-hidden="true">→</i></button><noscript><a target="_blank" rel="noopener noreferrer" href="python_certificate.pdf">View Certificate ↗</a></noscript></div>
@@ -2844,6 +2900,110 @@ document.addEventListener('keydown',e=>{if(e.code!=='Space'||currentView!=='lab'
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMatch()});window.addEventListener('blur',pauseMatch);
 setupMatch();
 }
+function mountUniverse(){
+ const groups={
+  'AI':[
+   ['Gemini API','Google Gemini','Gemini turns Instagram performance metrics and retrieved strategy guidance into suggestions for a creator’s next posts.',['instagram-business-intelligence'],[4]],
+   ['Groq','G','Ask Alden uses Groq to answer questions about my work. Try asking which projects use React.',[],[],null,true],
+   ['RAG','R','Retrieval brings relevant strategy guidance into the Instagram assistant’s answers alongside the account’s own numbers.',['instagram-business-intelligence']],
+   ['Prompting','✧','I studied how prompt wording and context shape a model’s response in IBM’s Prompt Engineering for Everyone.',[],[4]]],
+  'Data Analytics':[
+   ['Python','Python','My analytics coursework covers Python for data science. In my weather app I used Python to turn an API response into a readable report.',['python-weather-app'],[2,0,1],1],
+   ['SQL','SQL','I studied relational databases and SQL through IBM and used SQL during my data analytics internship.',[],[3],1],
+   ['Analysis','∑','The Instagram dashboard compares reach and engagement across formats, so creators can see which posts sparked a response.',['instagram-business-intelligence'],[2],1],
+   ['Excel','X','My Microsoft 365 coursework covered working with spreadsheets alongside Word and PowerPoint.',[],[6]]],
+  'Frontend':[
+   ['React','React','I used React to build interfaces for managing tasks, publishing articles and exploring Instagram performance.',['taskflow','blog-platform','instagram-business-intelligence'],[],0],
+   ['CSS3','CSS','BlueBlog uses CSS to style the reading feed and article editor. This portfolio also uses CSS transforms for its transitions.',['blog-platform'],[],0],
+   ['Vite','Vite','I used Vite as the development and build tool for my React projects.',['taskflow','blog-platform','instagram-business-intelligence'],[],0],
+   ['HTML5','</>','This portfolio uses semantic HTML for navigation, project pages and accessible controls.',[],[],0]],
+  'Backend':[
+   ['Node.js','Node.js','Node.js runs the server code behind TaskFlow, BlueBlog and Instagram Business Intelligence.',['taskflow','blog-platform','instagram-business-intelligence'],[],0],
+   ['Express.js','Express','Express handles task updates in TaskFlow and checks who can edit posts and comments in BlueBlog.',['taskflow','blog-platform'],[],0],
+   ['Socket.IO','Socket.IO','When a task changes, Socket.IO tells other open dashboards to refresh their lists and counts.',['taskflow'],[],0],
+   ['MongoDB','MongoDB','BlueBlog stores posts and comments in MongoDB. The API checks authorship before allowing edits.',['blog-platform'],[],0]]
+ };
+ const map=$('.cos-map'),stage=$('.cos-stage'),track=$('.cos-track'),info=$('.cos-info'),pause=$('.cos-pause');
+ const canvas=$('.cos-stage canvas'),g=canvas.getContext('2d');
+ function paint(){
+  if(!g)return;
+  g.clearRect(0,0,1100,800);g.save();g.translate(550,400);
+  let seed=39;
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(let i=0;i<690;i++){
+   g.fillStyle='rgba(255,231,202,'+(.12+.65*rand())+')';
+   g.beginPath();g.arc(rand()*1100-550,rand()*800-400,rand()**4*1.9+.4,0,Math.PI*2);g.fill()
+  }
+  const k=innerWidth<=520?.82:.69;
+  for(const [r,ratio,a] of [[467,.69,.12],[374,k,.58],[358,k,.14],[286,.65,.22],[207,.67,.21]]){
+   g.strokeStyle='rgba(255,201,140,'+a+')';g.lineWidth=1.6;g.beginPath();g.ellipse(0,0,r,r*ratio,-13*Math.PI/180,0,Math.PI*2);g.stroke()
+  }
+  const surface=g.createRadialGradient(-81,-105,0,22,20,162);
+  ['#fff2ba','#bc6a27','#492411','#160f10','#08090f'].forEach((c,i)=>surface.addColorStop(i/4,c));
+  g.fillStyle=surface;g.beginPath();g.arc(0,0,126,0,Math.PI*2);g.fill();
+  g.rotate(-.35);
+  for(let i=0;i<9500;i++){
+   const y=1-2*i/9500,r=Math.sqrt(1-y*y),x=r*Math.cos(i*2.39996),z=r*Math.sin(i*2.39996);
+   if(z<0)continue;
+   const lat=y*.92+z*.392,lon=Math.atan2(x,z*.92-y*.392);
+   const lit=.45+.28*Math.sin(lon*7+3*Math.sin(lat*11))+.23*Math.cos(lat*21+lon*4);
+   g.globalAlpha=Math.max(.08,lit)*(.77-.23*y);
+   g.fillStyle='#ffce84';g.beginPath();g.arc(x*125,y*125,1.05+z*.62,0,Math.PI*2);g.fill()
+  }
+  g.restore()
+ }
+ const small=matchMedia('(max-width:520px)');
+ small.addEventListener('change',paint);
+ const observer=new IntersectionObserver(entries=>{
+  map.classList.toggle('offscreen',!entries[0].isIntersecting);if(entries[0].isIntersecting&&!canvas.dataset.ready){paint();canvas.dataset.ready='1'}
+ });observer.observe(stage);
+ function select(group,index){
+  const [name,icon,summary,keys=[],certs=[],intern,ask]=groups[group][index];
+  [...track.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  info.replaceChildren(node('p','section-label',group+'  /  0'+(index+1)),node('h3','',name),node('p','',summary));
+  function row(label,kind,href,action){
+   const a=node(action?'button':'a','',label);
+   if(action){a.type='button';a.onclick=action}
+   else{a.href=href;if(!href.startsWith('#')){a.target='_blank';a.rel='noopener noreferrer'}}
+   a.append(node('small','',kind+' ↗'));info.append(a);
+  }
+  for(const key of keys)row(caseStudies[key].name,'Project','#projects/'+key);
+  for(const i of certs){const c=profile.certificates[i];row(c.name,'Certificate',c.pdf)}
+  if(intern!=null){
+   const exp=profile.experience[intern];
+   row(exp.role,'Experience',null,()=>{showExperience(intern);navigate('#internship')})
+  }
+  if(ask)row('Ask Alden','Try it',null,()=>$('#askLaunch').click());
+  if(name==='HTML5')row('Portfolio home','View','#about');
+  playMotion(info,[{opacity:.35,transform:'translateY(12px)'},{opacity:1,transform:'none'}],480)
+ }
+ let zoom;
+ function change(group){
+  for(const filter of $('.cos-filters').children)filter.setAttribute('aria-pressed',String(filter.textContent===group));
+  track.replaceChildren();
+  groups[group].forEach(([name,icon],i)=>{
+   const arm=node('div','cos-arm'),anchor=node('div','cos-anchor'),pin=node('div','cos-pin'),b=node('button','');
+   arm.style.setProperty('--angle',i*90+'deg');anchor.style.setProperty('--angle',-i*90+'deg');
+   b.type='button';b.setAttribute('aria-label',name);
+   const mark=projectTech([icon]).querySelector('svg')||node('strong','',icon);
+   mark.setAttribute('aria-hidden','true');b.append(mark,node('span','',name));
+   b.onclick=()=>select(group,i);
+   pin.append(b);anchor.append(pin);arm.append(anchor);track.append(arm)
+  });
+  select(group,0);
+  zoom?.cancel();
+  if(stage.getClientRects().length)zoom=playMotion(stage,[{transform:'scale(.83) rotate(-6deg)',opacity:.4},{transform:'scale(1.025) rotate(1deg)',opacity:1,offset:.68},{transform:'none'}],880,0,'cubic-bezier(.2,.65,.3,1)')
+ }
+ for(const key of Object.keys(groups)){
+  const b=node('button','',key);b.type='button';b.onclick=()=>change(key);$('.cos-filters').append(b)
+ }
+ pause.onclick=()=>{
+  const stopped=map.classList.toggle('still');
+  pause.textContent=stopped?'▶':'Ⅱ';pause.title=stopped?'Resume orbit':'Pause orbit';pause.setAttribute('aria-label',pause.title)
+ };
+ change('AI');
+}
+mountUniverse();
 route();loadProjects();intro();if(currentView==="contact")enterInside();
 if(document.fonts?.ready)document.fonts.ready.then(navPosition);
 {
