@@ -919,6 +919,13 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
 .brief-on #askLaunch{display:none!important}
 #briefChat{padding:10px 18px;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:24px;margin-top:18px;font:500 14px var(--sans)}
 #briefChat:hover{border-color:var(--accent)}
+</style><style>
+.profile-heading[hidden]{display:none!important}
+#profileView:has(#profileJourney:not([hidden])){overflow:visible}
+html[data-theme=light] #profileJourney{--gold:#83400f;--line:#1b1b2933}
+body:has(#profileView:not([hidden]) #profileJourney:not([hidden])) #askLaunch{width:44px;height:44px;padding:0;min-width:0;justify-content:center;font-size:0;gap:0;right:8px;bottom:10px}
+body:has(#profileView:not([hidden]) #profileJourney:not([hidden])) #askLaunch span:last-child{display:none}
+@media(max-width:760px){.profile-tabs{flex-wrap:wrap;gap:0 6px}.profile-tabs a{padding:11px 6px}}
 </style></head>
 <body>
 <div id="intro" class="intro" hidden>
@@ -1011,7 +1018,8 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
    </section>
    <section class="view profile-view" id="profileView" data-view="profile" aria-labelledby="profileTitle" hidden>
     <div class="page-heading profile-heading"><div><p class="section-label">Profile</p><h1 id="profileTitle">Behind the <em>code<span>.</span></em></h1></div><a class="outline-button" href="/Michael_Alden_Resume.pdf" target="_blank" rel="noopener noreferrer">Open résumé ↗</a></div>
-    <nav class="profile-tabs" id="profileTabs" aria-label="Profile sections"><a href="#profile" data-tab="overview">Overview</a><a href="#internship" data-tab="experience">Experience</a><a href="#skills" data-tab="skills">Toolkit</a><a href="#certifications" data-tab="credentials">Credentials</a><a href="#activities" data-tab="activities">Beyond code</a></nav>
+    <nav class="profile-tabs" id="profileTabs" aria-label="Profile sections"><a href="#profile" data-tab="overview">Overview</a><a href="#journey" data-tab="journey">Journey</a><a href="#internship" data-tab="experience">Experience</a><a href="#skills" data-tab="skills">Toolkit</a><a href="#certifications" data-tab="credentials">Credentials</a><a href="#activities" data-tab="activities">Beyond code</a></nav>
+    <div id="profileJourney" style="--journey-line:var(--line)" class="profile-panel" data-panel="journey" hidden></div>
     <div id="profileOverview" class="profile-panel" data-panel="overview">
       <div class="profile-grid"><div class="profile-intro"><h2>Learning through doing.</h2><p>IT undergraduate at Sathyabama Institute of Science and Technology, passionate about data science, Python, and cloud technologies. Certified across 8 industry courses — building real skills for a data-driven world.</p><a class="text-link" href="#internship">Explore experience →</a></div><div class="education-sheet" id="education"><p class="section-label">Education</p><h2>Sathyabama Institute of Science and Technology</h2><p>Bachelor of Technology — Information Technology</p><p>Chennai, India · 2024 – 2028</p></div></div>
       <div class="profile-stripe"><div><h3>Languages spoken</h3><div class="tags"><span class="tag">English</span><span class="tag">Tamil</span></div></div><div><h3>Interests</h3><div class="tags"><span class="tag">AI &amp; emerging tech</span><span class="tag">Cricket</span><span class="tag">Music</span><span class="tag">Documentaries</span><span class="tag">Problem solving</span></div></div></div>
@@ -1144,6 +1152,41 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
 <footer><button type="button" id="clearAsk">Clear chat</button></footer>
 </dialog>
 
+<template id="journeyTemplate"><style>*{box-sizing:border-box}:host{display:block;position:relative;isolation:isolate;background:#090a0f;color:#f9f8f3;margin:0;font:16px DM,sans-serif;--gold:#ffd092;--line:#ffffff21;--soft:#b8b8c3}button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}nav,.row,.tail{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid var(--line);padding:14px 5%;background:#090a0ff0;position:relative;z-index:1}header b{font-size:16px}header i{font:39px Instrument;margin-right:12px;vertical-align:middle}.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;border:1px solid #ffffff36;padding:10px 18px;font-size:14px}header a:hover,.pill:hover{border-color:var(--gold)}main{width:100%;margin:auto;position:relative}#sky{position:absolute;inset:0;width:100%;height:470px;pointer-events:none}h1{font-size:clamp(66px,7.3vw,110px);font-weight:400;letter-spacing:-.07em;margin:10px 0;line-height:1}em{font:1.19em/.96 Instrument;color:var(--gold);letter-spacing:-.04em}.over{font:12px monospace;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}.intro{padding:clamp(34px,4vw,65px) 0 36px}.intro p{color:var(--soft);margin:18px 0 0;font-size:17px}nav{border-block:1px solid var(--line);background:#090a0fbb;backdrop-filter:blur(14px);position:sticky;top:var(--offset);z-index:3;padding:12px 0}.years{display:flex;gap:6px}.years button{border-radius:32px;color:#c7c5c3;padding:10px 21px;font-size:14px}.years button[aria-pressed=true],.primary{background:var(--gold);color:#1a110b}.years button:hover{box-shadow:inset 0 0 0 1px #ffd0927d}.available{color:#ede2d1;font-size:14px}.available:before{content:'';display:inline-block;background:#ffd294;width:8px;height:8px;border-radius:50%;margin-right:10px;box-shadow:0 0 14px #ffaa53}.layout{display:grid;grid-template-columns: .95fr 1.15fr;gap:6%;padding:32px 0 80px;align-items:start}#rail{position:relative;padding:0 0 0 30px}#rail:before,#progress{content:'';position:absolute;left:7px;top:48px;width:1px;bottom:56px;background:#59422e}#progress{bottom:auto;background:var(--gold);box-shadow:0 0 9px #ffb657;transition:height .7s ease}#rail button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;position:relative;border:1px solid transparent;border-bottom-color:var(--line);padding:18px 17px;margin-bottom:7px;gap:8px}#rail button:before{content:'';position:absolute;left:-29px;top:44px;width:9px;height:9px;background:#100f11;border:1px solid #ad875a;border-radius:50%}#rail button[aria-pressed=true]:before{background:#ffdfaa;box-shadow:0 0 0 5px #ffc07623,0 0 24px #ffaf44}#rail button[aria-pressed=true]{background:linear-gradient(110deg,#342417bd,#16141a);border:1px solid #b881454f;border-radius:16px}#rail button:hover b,#rail button[aria-pressed=true] b{color:var(--gold)}#rail b{display:block;letter-spacing:-.03em;font-size:clamp(17px,1.5vw,22px);margin:5px 0}#rail small{font-size:14px;color:var(--soft)}#rail .over{font-size:11px}#rail strong{color:var(--gold);font-weight:400;font-size:22px}article{position:sticky;top:calc(var(--offset) + 82px);background:linear-gradient(140deg,#17171f,#101118);border-radius:23px;overflow:hidden;border:1px solid var(--line)}.art{width:100%;height:clamp(164px,15vw,224px);display:block;position:relative;background:radial-gradient(ellipse at center,#392514,#100f14 75%);overflow:hidden}.art img{height:85%;width:84%;object-fit:contain;transition:transform .45s}.art:hover img{transform:scale(1.05)}.art canvas{width:100%;height:100%}.art .expand{position:absolute;bottom:12px;right:12px;border:1px solid #ffffff40;background:#111116ed;padding:7px 12px;font-size:13px;border-radius:22px}.copy{padding:clamp(20px,2.25vw,34px)}h2{font:400 clamp(26px,2.2vw,34px)/1.12 DM;letter-spacing:-.04em;margin:10px 0}p{line-height:1.6;color:#cccbd4}.tail{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);margin-left:6px}.arrow:hover{color:var(--gold);border-color:var(--gold)}dialog{border:1px solid var(--line);background:#14141b;border-radius:18px;color:white;width:min(920px,94%)}dialog::backdrop{background:#030409eb}dialog img{width:100%;height:74dvh;object-fit:contain}dialog .row{margin-bottom:12px}details{font-size:15px;color:var(--soft)}summary{cursor:pointer;color:var(--gold)}li{margin:7px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:22px;padding-top:20px}article{position:relative;top:0;grid-row:1}.years button{padding:9px 13px}.available{display:none}nav{justify-content:center}.intro{padding:32px 0 22px}.intro p{font-size:15px;max-width:72%}header a{padding:9px 12px;font-size:12px}header b{font-size:14px}header i{margin-right:5px}.tail{gap:4px}.pill{padding:10px 12px;font-size:13px}.arrow{width:36px;height:36px}.copy p{font-size:15px}.over{font-size:10px}h1{font-size:clamp(48px,12vw,70px)}#sky{height:320px}.art{height:140px}#rail{padding-left:23px}#rail button:before{left:-22px}.years{gap:2px}.years button{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:host([hidden]){display:none!important}
+:host{background:var(--bg);color:var(--ink);--line:var(--journey-line,#ffffff21);--soft:var(--muted);--gold:var(--accent)}
+.intro{padding:24px 0}
+nav{background:var(--bg);backdrop-filter:none}
+#sky{opacity:.89;height:245px;mask-image:linear-gradient(to bottom,#000 50%,transparent 94%)}
+article{max-height:max(340px,calc(100dvh - var(--offset) - 100px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+article:focus-visible{outline:2px solid var(--accent)}
+.art img{display:inline-block}
+.art .expand{color:white}
+:host([data-light]){--gold:#83400f;--line:#1b1b2933}:host([data-light]) article,:host([data-light]) dialog{background:var(--panel);color:var(--ink)}
+:host([data-light]) #rail button[aria-pressed=true]{background:#ffedcf}
+:host([data-light]) .years button:not([aria-pressed=true]),:host([data-light]) p,:host([data-light]) .available{color:var(--ink)}
+:host([data-light]) .primary,:host([data-light]) .years button[aria-pressed=true]{color:white}
+:host([data-light]) #sky{opacity:.38}
+:host([data-light]) .pill,:host([data-light]) .over{border-color:var(--line)}
+:host([data-still]) *{transition:none!important}
+dialog{margin:auto}
+#rail button[aria-pressed=true]:before{background:#ffcb79}
+#rail button{color:var(--ink)}
+@media(min-width:801px){.layout{padding-right:24px}.intro{padding:14px 0}.art{height:clamp(130px,19vh,210px)}}
+@media(max-width:800px){#sky{height:220px}.copy h2{padding-right:24px}}
+@media(max-height:580px){article{position:relative;top:0;max-height:none}}
+button{font-family:inherit}
+@media(max-width:800px){article{max-height:none;top:0}.intro{padding-top:8px}.copy{padding:18px}.pill{border-color:var(--line)}}
+@media(max-width:360px){.arrow{width:32px;height:32px}.pill{font-size:12px;padding:10px}.copy{padding:14px}.years{gap:0}.years button{padding-inline:9px}}
+</style><canvas id="sky" aria-hidden="true"></canvas>
+<div class="page" style="position:relative"><div class="intro"><div class="over">Michael Alden Gomez &nbsp; / &nbsp; 2024 – 2028</div><h1>My <em>journey.</em></h1><p>From my first coding challenge to building full-stack apps.</p></div>
+<nav aria-label="Timeline years"><div class="years"></div><a class="available" href="#contact">Open to internships ↗</a></nav>
+<div class="layout"><div id="rail"><div id="progress"></div></div><article aria-label="Selected milestone"><div id="story" aria-live="polite"></div></article></div></div>
+<dialog aria-label="Certificate preview"><div class="row">Certificate preview<button class="arrow" aria-label="Close" id="closeJourney">×</button></div><img alt="Participation certificate"></dialog>
+</template>
 <script type="application/json" id="profileData">{"name": "Michael Alden Gomez A.", "bio": "IT undergraduate at Sathyabama Institute of Science and Technology, passionate about data science, Python, and cloud technologies. Certified across 8 industry courses — building real skills for a data-driven world.", "education": {"name": "Sathyabama Institute of Science and Technology", "degree": "Bachelor of Technology — Information Technology", "location": "Chennai, India", "years": "2024 – 2028"}, "skills": [{"group": "Programming languages", "tags": ["Python", "C Programming", "SQL"]}, {"group": "Frontend", "tags": ["React", "HTML5", "CSS3", "Vite"]}, {"group": "Backend", "tags": ["Node.js", "Express.js", "Socket.IO"]}, {"group": "AI & Analytics", "tags": ["Gemini API", "Groq", "RAG", "Data Analysis"]}, {"group": "Office tools", "tags": ["Microsoft Excel", "Microsoft Word", "PowerPoint"]}, {"group": "Databases", "tags": ["SQL", "Relational Databases", "MongoDB"]}, {"group": "Other", "tags": ["Cloud Fundamentals", "MATLAB"]}], "experience": [{"role": "Full Stack Development Intern", "company": "Thiranex", "type": "Full Stack Development", "meta": ["01 September 2026 — 30 September 2026", "India", "1 Month · Verified Certificate · THX-SEP0126-422"], "description": "Successfully completed an internship in Full Stack Development at Thiranex from 01 September 2026 to 30 September 2026.", "tags": ["Full Stack Development", "Thiranex", "Internship", "Verified Certificate"], "pdf": "Thiranex_Full_Stack_Development_Internship_Certificate.pdf", "linkText": "View Thiranex Certificate"}, {"role": "Data Analytics Intern", "company": "Codec Technologies Pvt. Ltd.", "type": "Online Internship", "meta": ["16 April 2026 — 16 May 2026", "India", "1 Month · AICTE & ICAC Approved"], "description": "Completed an online internship gaining practical industry experience. Applied academic knowledge in a professional setting, developing real-world skills in technology and problem-solving through a remote, hands-on program.", "tags": ["Data Analytics", "Python", "SQL", "AICTE Approved"], "pdf": "Internship_Certificate.pdf", "linkText": "View Internship Certificate"}], "certificates": [{"name": "Python for Data Science", "issuer": "Reliance Foundation", "pdf": "python_certificate.pdf"}, {"name": "Python 101 for Data Science", "issuer": "IBM", "pdf": "IBM_PY0101EN_Certificate.pdf"}, {"name": "Data Analysis with Python", "issuer": "IBM", "pdf": "IBM_DA0101EN_Certificate.pdf"}, {"name": "SQL and Relational Databases 101", "issuer": "IBM", "pdf": "IBM_DB0101EN_Certificate.pdf"}, {"name": "Prompt Engineering for Everyone", "issuer": "IBM", "pdf": "IBM_AI0117EN_Certificate.pdf"}, {"name": "Introduction to Cloud", "issuer": "IBM", "pdf": "IBM_CC0101EN_Certificate.pdf"}, {"name": "Excel, Word & PowerPoint — with Honours", "issuer": "Coursera", "pdf": "Coursera_36839D7M54YR.pdf"}, {"name": "Organize Tabular Data in MATLAB", "issuer": "MathWorks", "pdf": "44120001_Michael_Alden_Gomez_A.pdf"}], "activities": [{"name": "Innovation Unbound 2026 · VIT Chennai", "description": "Around 1,500 people registered for Innovation Unbound. Our team was one of roughly 100 selected from more than 400 teams for the 24-hour hackathon at VIT Chennai."}, {"name": "AION 2026 · National Inter-College AI Hackathon", "description": "As a student at Sathyabama Institute of Science and Technology, I participated in AION 2026 (Artificial Intelligence Open Network), a national AI hackathon organised by the Department of Mathematical Studies at SIMATS Engineering in Chennai."}, {"name": "Techno Summit 2024", "description": "I took part in the Coding Challenge at Techno Summit 2024, held at Sathyabama Institute of Science and Technology on 3–4 October."}], "languages": ["English", "Tamil"], "interests": ["AI & emerging tech", "Cricket", "Music", "Documentaries", "Problem solving"], "contactDescription": "I'm always open to new opportunities, collaborations, or just a good conversation about tech.", "contacts": [{"text": "alden.agnel06@gmail.com", "href": "mailto:alden.agnel06@gmail.com"}, {"text": "+91 98401 28270", "href": "tel:+919840128270"}, {"text": "LinkedIn", "href": "https://www.linkedin.com/in/alden-gomez-169864314"}, {"text": "View Resume", "href": "Michael_Alden_Resume.pdf"}]}</script>
 <script>'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1151,7 +1194,7 @@ const profile=JSON.parse($('#profileData').textContent);
 function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n}
 function link(label,href,cls='outline-button'){const a=node('a',cls,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
 function tags(values){const n=node('div','tags');for(const value of values)n.append(node('span','tag',value));return n}
-const routes={recruiter:['recruiter','Recruiter overview'],about:['home','Overview'],projects:['work','Work'],profile:['profile','Profile','overview'],education:['profile','Education','overview'],internship:['profile','Experience','experience'],skills:['profile','Toolkit','skills'],certifications:['profile','Credentials','credentials'],activities:['profile','Beyond code','activities'],playground:['lab','Arcade'],contact:['contact','Contact']};
+const routes={journey:['profile','My journey','journey'],recruiter:['recruiter','Recruiter overview'],about:['home','Overview'],projects:['work','Work'],profile:['profile','Profile','overview'],education:['profile','Education','overview'],internship:['profile','Experience','experience'],skills:['profile','Toolkit','skills'],certifications:['profile','Credentials','credentials'],activities:['profile','Beyond code','activities'],playground:['lab','Arcade'],contact:['contact','Contact']};
 let currentView='';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let motionDisabled=reducedMotion.matches;
@@ -1263,7 +1306,7 @@ async function animatedRoute(){
  const dir=order.indexOf(sub?tab:view)>=order.indexOf(prev)?1:-1;
  if(currentView==='lab')pauseMatch();
  if(sub){
-  route(true);
+  route(tab!=='journey');
   const active=$('[data-tab][aria-current="true"]');
   active?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
   playMotion($('.profile-panel:not([hidden])'),[{opacity:.25,transform:'translate3d('+dir*22+'px,0,0)'},{opacity:1,transform:'none'}],520,0,'ease-out');
@@ -1711,6 +1754,89 @@ $('#replay').onclick=()=>{
  if(currentView==='home')again();
  else{location.hash='#about';setTimeout(again,940)}
 };
+
+function mountJourney(){
+ const host=document.getElementById('profileJourney');
+ const root=host.attachShadow({mode:'open'});
+ root.append(document.getElementById('journeyTemplate').content.cloneNode(true));
+ const offset=()=>Math.ceil(document.querySelector('.mast').getBoundingClientRect().height);
+
+const $=s=>root.querySelector(s),reduce={get matches(){return motionDisabled}},narrow=matchMedia('(max-width:800px)');
+const data=[
+['Now','Open to internships','Chennai, India','Availability','I’m looking for an internship where I can build web apps or analyse data. My recent projects include a live task dashboard and an Instagram analytics assistant.','Get in touch','#contact'],
+['Sep 2026','Full Stack Development','Thiranex · Remote','Internship','I followed a form submission from the browser to the server and back, exploring how a web app updates the interface with the response.','View certificate','Thiranex_Full_Stack_Development_Internship_Certificate.pdf',['1–30 September 2026 · Remote','Studied client-side input handling and server-side processing.','Explored how a server response changes what the user sees.']],
+['Aug 2026','AION 2026','SIMATS Engineering · Chennai','Hackathon','I participated in Artificial Intelligence Open Network, a national inter-college AI hackathon hosted by SIMATS Engineering on 21 August.','View certificate','AION-2026.webp'],
+['Apr – May 2026','Data Analytics','Codec Technologies · Remote','Internship','I used Python and SQL to analyse datasets and identify patterns in mentored analytics projects.','View certificate','Internship_Certificate.pdf',['16 April–16 May 2026 · Remote','Worked with industry mentors on real-world datasets.','Used SQL and Python to derive insights from data.']],
+['2026','Innovation Unbound','VIT Chennai','Hackathon','My team was shortlisted for the 24-hour hackathon at VIT Chennai. This certificate records my participation in the preliminary round.','View certificate','Innovation-Unbound-2026.webp'],
+['By 2026','Eight certifications','IBM · Coursera · MathWorks · Reliance','Learning','I studied Python, SQL, prompt engineering, cloud computing, Microsoft 365 and MATLAB. My portfolio includes all eight certificates.','Browse credentials','#certifications'],
+['Oct 2024','Techno Summit','Sathyabama · Chennai','Coding challenge','I took part in the Coding Challenge at Sathyabama’s Techno Summit, held on 3–4 October 2024.','View certificate','Techno-Summit-2024.webp'],
+['2024','Started my B.Tech','Sathyabama Institute of Science and Technology','Education','I began my undergraduate degree in Information Technology in Chennai. Alongside my coursework, I’ve explored full-stack development and data analytics.','Explore skills','#skills'],
+['2028','Expected graduation','B.Tech · Information Technology','Looking ahead','I expect to complete my degree at Sathyabama in 2028. In the meantime, I’m building projects and looking for internship opportunities.','See my work','#projects']
+];
+let active=1;
+const jumps=[['2024',6],['2026',1],['Now',0],['2028',8]];
+for(const [year,i] of jumps){const b=document.createElement('button');b.textContent=year;b.onclick=()=>show(i,true);$('.years').append(b)}
+data.forEach(([date,name,org],i)=>{const b=document.createElement('button');b.innerHTML='<div><span class="over">'+date+'</span><b>'+name+'</b><small>'+org+'</small></div><strong>↗</strong>';b.onclick=()=>show(i,narrow.matches);$('#rail').append(b)});
+function show(i,scroll){
+active=(i+data.length)%data.length;
+const [date,name,org,type,desc,label,url,more]=data[active],pic=url.endsWith('.webp');
+const buttons=root.querySelectorAll('#rail button'),selected=buttons[active];
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
+root.querySelectorAll('.years button').forEach((b,j)=>b.setAttribute('aria-pressed',j===(active===8?3:active>=6?0:active===0?2:1)));
+$('#progress').style.height=selected.offsetTop+'px';
+const prev=root.activeElement?.id;
+$('#story').innerHTML=(pic?'<button class="art" aria-label="Enlarge certificate"><img src="'+url+'" alt=""><span class="expand">Expand ⤢</span></button>':'<div class="art"><canvas aria-hidden="true"></canvas></div>')+
+'<div class="copy"><div class="over">'+type+' &nbsp; / &nbsp; '+date+'</div><h2>'+name+'</h2><b style="color:var(--gold);font-size:14px">'+org+'</b><p>'+desc+'</p>'+
+(more?'<details><summary>Internship details</summary><ul>'+more.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+
+'<div class="tail">'+(pic?'<button class="pill primary">'+label+' ⤢</button>':'<a class="pill primary" '+(url.startsWith('#')?'':'target="_blank" rel="noopener"')+' href="'+url+'">'+label+' ↗</a>')+'<div><button id="prev" class="arrow" aria-label="Previous milestone">←</button><button id="next" class="arrow" aria-label="Next milestone">→</button></div></div></div>';
+if(pic)$('.art').onclick=$('.primary').onclick=()=>{$('dialog img').src=url;$('dialog').showModal()};else draw($('.art canvas'),false);
+$('#prev').onclick=()=>show(active-1,!narrow.matches);$('#next').onclick=()=>show(active+1,!narrow.matches);
+$('article').scrollTop=0;
+if(['prev','next'].includes(prev))$('#'+prev).focus({preventScroll:true});
+if(!host.hidden&&!reduce.matches)$('#story').animate([{opacity:.2,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'});
+if(scroll){const el=narrow.matches?$('article'):selected;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-offset()-82,behavior:reduce.matches?'instant':'smooth'})}
+}
+function draw(c,sky){
+const w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d');if(!g||!w||!h)return;c.width=w*2;c.height=h*2;g.scale(2,2);
+let seed=356;function r(){return (seed=seed*16807%2147483647)/2147483647}
+function glow(x,y,radius){let a=g.createRadialGradient(x,y,0,x,y,radius);['#ffffff','#ffda88dd','#ff972946','#db6f171b','#a0531300'].forEach((color,i)=>a.addColorStop([0,.045,.15,.42,1][i],color));g.fillStyle=a;g.fillRect(x-radius,y-radius,radius*2,radius*2)}
+for(let j=0;j<w*.84;j++){g.fillStyle='rgba(255,224,178,'+r()*.56+')';g.fillRect(r()*w,r()*h,r()*1.5,1)}
+if(sky){
+let x=w*(narrow.matches?.88:.78),y=h*.39;
+g.save();g.translate(x,y);g.rotate(-.24);
+for(let j=-16;j<=16;j++){g.strokeStyle='rgba(255,197,118,'+(j===0?.92:.28/(1+Math.abs(j)*.3))+')';g.lineWidth=j===0?1.5:.6;g.beginPath();g.ellipse(0,500+j*4,w*.57+j*3,500+j*3.4,0,Math.PI,Math.PI*2);g.stroke()}
+glow(0,0,166);g.restore();
+}else{
+g.translate(w/2,h/2);g.scale(h/200,h/200);g.lineWidth=.75;
+for(let i=0;i<9;i++){g.beginPath();g.ellipse(0,0,158+i*7,48+i*3,-.19,0,Math.PI*2);g.strokeStyle='#ffdba62b';g.stroke()}
+for(let j=2;j>=0;j--){g.save();g.translate(0,(j-1)*34);g.transform(1,.4,-1,.4,0,0);g.fillStyle='#1d1510';g.fillRect(-52,-52,104,104);
+for(let k=-52;k<=52;k+=8){g.strokeStyle='#ffbd5966';g.beginPath();g.moveTo(k,-52);g.lineTo(k,52);g.moveTo(-52,k);g.lineTo(52,k);g.stroke()}
+g.shadowColor='#ff9b21';g.shadowBlur=14;g.strokeStyle='#ffd08f';g.lineWidth=2;g.strokeRect(-52,-52,104,104);g.restore();glow(0,(j-1)*34+42,36)}
+glow(-104,-34,56);glow(104,34,55)
+}}
+function resize(){draw($('#sky'),true);if($('.art canvas'))draw($('.art canvas'),false);$('#progress').style.height=root.querySelectorAll('#rail button')[active].offsetTop+'px'}
+
+const io=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{if(isIntersecting){io.unobserve(target);if(!reduce.matches)target.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],550)}}));root.querySelectorAll('#rail button').forEach(b=>io.observe(b));
+
+ $('#closeJourney').onclick=()=>$('dialog').close();
+ function sync(){
+  host.toggleAttribute('data-light',document.documentElement.dataset.theme==='light');
+  host.toggleAttribute('data-still',motionDisabled);
+  if(motionDisabled)root.getAnimations?.().forEach(a=>a.cancel());
+ }
+ sync();
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+ show(1);
+ const size=new ResizeObserver(()=>{
+  if(!host.getClientRects().length)return;
+  host.style.setProperty('--offset',offset()+'px');
+  resize();
+ });
+ size.observe(host);size.observe(document.querySelector('.mast'));
+ return ()=>{if($('dialog').open)$('dialog').close()};
+}
+let closeJourney;
+
 function route(keepScroll=false){
  const hash=location.hash.slice(1);if(hash==='main')return;
  const [view,label,tab]=routes[hash.startsWith("projects/")?"projects":hash]||routes.about;
@@ -1718,6 +1844,16 @@ function route(keepScroll=false){
  $$('[data-view]').forEach(e=>e.hidden=e.dataset.view!==view);
  $$('[data-route]').forEach(e=>e.dataset.route===view?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
 
+ const journey=tab==='journey';
+ $('.profile-heading').hidden=journey;
+ $('#profileView').setAttribute('aria-label',journey?'My journey':'Profile');
+ if(journey){
+  $('#profileView').removeAttribute('aria-labelledby');
+  closeJourney??=mountJourney();
+ }else{
+  $('#profileView').setAttribute('aria-labelledby','profileTitle');
+  closeJourney?.();
+ }
  syncBrief(view==='recruiter');
  document.title=label+' | '+profile.name;
  if(view==='profile'){
@@ -2010,7 +2146,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-pdf]');if
 $('#pdfDialog').addEventListener('close',()=>{$('#pdfFrame').src='about:blank'});
 let cmdIndex=0,cmdItems=[];
 function commandItems(){return [
- ['Overview','Page',()=>navigate('#about')],['Projects','Page',()=>navigate('#projects')],['Profile and education','Page',()=>navigate('#profile')],['Internship experience','Page',()=>navigate('#internship')],['Technical skills','Page',()=>navigate('#skills')],['Certifications','Page',()=>navigate('#certifications')],['Innovation Unbound 2026 · VIT Chennai','Activity',()=>navigate('#activities')],['Techno Summit 2024 · Coding Challenge','Activity',()=>navigate('#activities')],['AION 2026 AI Hackathon','Activity',()=>navigate('#activities')],['Activities and interests','Page',()=>navigate('#activities')],['Arcade · One Over cricket','Page',()=>navigate('#playground')],['Contact','Page',()=>navigate('#contact')],
+ ['Overview','Page',()=>navigate('#about')],['Projects','Page',()=>navigate('#projects')],['Profile and education','Page',()=>navigate('#profile')],['My journey · Career timeline','Page',()=>navigate('#journey')],['Internship experience','Page',()=>navigate('#internship')],['Technical skills','Page',()=>navigate('#skills')],['Certifications','Page',()=>navigate('#certifications')],['Innovation Unbound 2026 · VIT Chennai','Activity',()=>navigate('#activities')],['Techno Summit 2024 · Coding Challenge','Activity',()=>navigate('#activities')],['AION 2026 AI Hackathon','Activity',()=>navigate('#activities')],['Activities and interests','Page',()=>navigate('#activities')],['Arcade · One Over cricket','Page',()=>navigate('#playground')],['Contact','Page',()=>navigate('#contact')],
  ...projects.map((p,i)=>[p.title,'Project',()=>openProject(i)]),
  ...profile.certificates.map(c=>[c.name+' · '+c.issuer,'Certificate',()=>window.open(c.pdf,'_blank','noopener,noreferrer')])
  ]}
