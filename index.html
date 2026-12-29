@@ -868,6 +868,57 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
 @media(max-width:520px){.cos-stage{margin:18px 0 32px}.cos-pause{bottom:6px;right:6px}.cos-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}.cos-body{border-radius:16px}.cos-track{transform:rotate(-13deg) scaleY(.82)}.cos-pin{transform:scaleY(1.2195122) rotate(13deg)}.cos-pin span{padding:2px 3px}.cos-pin button{width:42px}}
 .cos-map{grid-template-columns:100%}
 .cos-map.offscreen :is(.cos-arm,.cos-anchor),.cos-map.offscreen .cos-core:after,.cos-track:active :is(.cos-arm,.cos-anchor){animation-play-state:paused}
+</style><style>#modeToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:24px;border:1px solid color-mix(in srgb,var(--accent) 47%,transparent);color:var(--accent);font:500 13px var(--sans);padding:9px 14px;white-space:nowrap;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+#modeToggle:is(:hover,.return-mode){background:var(--accent);color:var(--bg)}
+#modeToggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(min-width:901px) and (max-width:1260px){.mast .sections{gap:14px}.mast .signature-name{display:none}.mast .topline{gap:10px;padding-inline:18px}.mast .sections a{font-size:13px}#modeToggle{padding:9px 11px}}
+@media(max-width:1030px){#modeToggle .long-mode{display:none}}
+@media(max-width:650px){#modeToggle{padding:7px 9px;font-size:12px}#modeToggle svg{display:none}.mast .sections a{padding-inline:1px;font-size:12px}}
+@media(max-width:374px){.mast .sections a,#modeToggle{font-size:11px}.mast .sections{gap:1px}#modeToggle{padding-inline:5px}}
+.brief-on :is(#lumen,.nav-indicator,#replay,#soundSwitch,#motionSwitch){display:none!important}
+.brief-on .brief *{animation:none!important;transition:none!important}
+#main .brief{max-width:1220px;margin:auto;padding:clamp(20px,3vw,44px) 0 60px;color:var(--ink);font:400 15px/1.52 var(--sans)}
+.brief-hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;padding-bottom:28px}
+.brief-label{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:500;font-size:14px}
+.brief-label i{width:8px;height:8px;background:currentColor;border-radius:50%}
+#briefTitle{font:500 clamp(42px,5vw,74px)/1.05 var(--sans);letter-spacing:-.065em;margin:12px 0 15px;outline:none}
+#briefTitle em{font:italic 400 1.13em/1 Instrument,serif;color:var(--accent);letter-spacing:-.035em}
+.brief-intro{font-size:clamp(16px,1.32vw,19px);max-width:70ch}
+.brief-edu{color:var(--muted);font-size:14px;margin-top:9px}
+#briefActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:246px}
+#briefActions a{padding:11px 14px;border:1px solid var(--line);border-radius:30px;text-align:center;color:var(--ink);font-weight:600;font-size:14px}
+#briefActions a:first-child,#briefActions a:last-child{grid-column:1/-1}
+#briefActions a:first-child{color:var(--bg);background:var(--accent)}
+#briefActions a:last-child{padding:6px;font-weight:400;border:none;color:var(--muted)}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.brief-grid section{border-top:1px solid var(--line);padding:20px 0 25px}
+.brief h2,.brief-certs summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 23px/1.25 var(--sans);letter-spacing:-.035em;margin:0 0 17px}
+.brief h2 a,.brief-role a,.brief-card a,.brief-certs a{color:var(--accent);font:500 14px/1.5 var(--sans);letter-spacing:0}
+.brief a:hover{text-decoration:underline;text-underline-offset:4px}
+.brief-role+.brief-role,.brief-card+.brief-card{margin-top:16px}
+.brief-role h3,.brief-card h3,.brief-card h3 a{font:600 17px/1.35 var(--sans);color:var(--ink);letter-spacing:-.015em}
+.brief-role p,.brief-card p,.brief-events li,.brief dd{color:var(--muted);margin:4px 0}
+.brief-role small{display:block;margin:4px 0;font-size:13px;color:var(--accent)}
+.brief-card{display:grid;grid-template-columns:26% 1fr;gap:16px;align-items:center}
+.brief-card img{width:100%;aspect-ratio:1.6;display:block;border-radius:9px;border:1px solid var(--line)}
+.brief-card a+a{margin-left:16px}
+#briefSkills{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}
+#briefSkills dt{font-weight:600}
+#briefSkills dd{margin:0}
+.brief-events{padding:0;list-style:none}
+.brief-events li+li{margin-top:10px}
+.brief-events b{color:var(--ink)}
+.brief-certs{border-block:1px solid var(--line)}
+.brief-certs summary{padding:20px 0;margin:0;cursor:pointer;justify-content:start;flex-wrap:wrap}
+.brief-certs summary:after{content:'+';margin-left:auto;color:var(--accent)}
+.brief-certs[open] summary:after{content:'−'}
+.brief-certs span{font:400 14px var(--sans);color:var(--muted);letter-spacing:0}
+#briefCerts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:24px}
+@media(max-width:840px){.brief-grid,.brief-hero,#briefCerts{grid-template-columns:1fr;gap:0}#briefActions{margin-top:18px;grid-template-columns:repeat(3,1fr);min-width:0}#briefActions a:first-child{grid-column:auto}#briefActions a{padding:11px 3px}#briefCerts{gap:13px}.brief-certs span{order:3;width:100%}.brief-card{gap:12px}.brief h2,.brief-certs summary{font-size:21px}#briefSkills{gap:8px 12px}}
+@media(max-width:420px){#briefTitle em{display:block}.brief-label{font-size:12px}.brief-card{grid-template-columns:1fr}.brief-card img{display:none}.brief h2 a{font-size:12px}#briefSkills{grid-template-columns:1fr;gap:2px}#briefSkills dd{margin-bottom:7px}}
+.brief-on #askLaunch{display:none!important}
+#briefChat{padding:10px 18px;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:24px;margin-top:18px;font:500 14px var(--sans)}
+#briefChat:hover{border-color:var(--accent)}
 </style></head>
 <body>
 <div id="intro" class="intro" hidden>
@@ -885,6 +936,7 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
  <a class="signature" href="#about" aria-label="Michael Alden Gomez home"><span class="brand-mark">AG<span>.</span></span><span class="signature-name">Alden Gomez</span></a>
  <nav class="sections" id="primaryNav" aria-label="Main navigation">
  <span class="nav-indicator" aria-hidden="true"></span><a href="#about" data-route="home">Home</a><a href="#projects" data-route="work">Work</a><a href="#profile" data-route="profile">Profile</a><a href="#playground" data-route="lab">Arcade</a><a href="#contact" data-route="contact">Contact</a>
+ <button type="button" id="modeToggle" aria-label="Open recruiter mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 12v5"/></svg><span>Recruiter</span><span class="long-mode">mode</span></button>
  </nav>
  <div class="actions"><button id="replay" title="Replay intro" aria-label="Replay intro">↻</button>
  <button id="commandOpen" type="button" aria-label="Search portfolio" title="Search (Ctrl K)"><span class="lens"></span></button>
@@ -894,7 +946,36 @@ html[data-theme=light] .mast{--accent:#864512}html[data-theme=light] .mast .acti
  </div>
  </div>
 </header>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1"><section class="view brief" data-view="recruiter" aria-labelledby="briefTitle" hidden>
+ <div class="brief-hero">
+  <div>
+   <p class="brief-label"><i></i> Open to internships <span>·</span> Chennai, India</p>
+   <h1 id="briefTitle" tabindex="-1">Michael Alden <em>Gomez A.</em></h1>
+   <p class="brief-intro">I build full-stack web apps and use Python and SQL to explore data. My projects range from real-time task tracking to AI-assisted Instagram analytics.</p>
+   <p class="brief-edu">B.Tech in Information Technology · Sathyabama Institute of Science and Technology · 2024–2028</p>
+  </div>
+  <div id="briefActions"></div>
+ </div>
+ <div class="brief-grid">
+  <div>
+   <section><h2>Internships</h2><div id="briefRoles"></div></section>
+   <section><h2>Skills <a href="#skills">Explore orbit ↗</a></h2><dl id="briefSkills"></dl></section>
+  </div>
+  <div>
+   <section><h2>Selected projects <a href="#projects">All projects ↗</a></h2><div id="briefProjects" aria-live="polite">Loading projects…</div></section>
+   <section><h2>Hackathons &amp; competitions</h2>
+    <ul class="brief-events">
+     <li><b>Innovation Unbound 2026</b> · My team was shortlisted for the 24-hour hackathon at VIT Chennai.</li>
+     <li><b>AION 2026</b> · Participated in the national inter-college AI hackathon at SIMATS Engineering.</li>
+     <li><b>Techno Summit 2024</b> · Took part in Sathyabama’s Coding Challenge.</li>
+    </ul>
+   </section>
+  </div>
+ </div>
+ <details class="brief-certs"><summary>8 certifications <span>IBM · Reliance Foundation · Coursera · MathWorks</span></summary><div id="briefCerts"></div></details>
+ <button type="button" id="briefChat">Ask Alden ↗</button>
+</section>
+
    <section class="view home-view" id="homeView" data-view="home" aria-labelledby="homeTitle">
     <div class="home-intro" id="hero">
       <div class="hero-mesh" aria-hidden="true"></div>
@@ -1070,7 +1151,7 @@ const profile=JSON.parse($('#profileData').textContent);
 function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n}
 function link(label,href,cls='outline-button'){const a=node('a',cls,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
 function tags(values){const n=node('div','tags');for(const value of values)n.append(node('span','tag',value));return n}
-const routes={about:['home','Overview'],projects:['work','Work'],profile:['profile','Profile','overview'],education:['profile','Education','overview'],internship:['profile','Experience','experience'],skills:['profile','Toolkit','skills'],certifications:['profile','Credentials','credentials'],activities:['profile','Beyond code','activities'],playground:['lab','Arcade'],contact:['contact','Contact']};
+const routes={recruiter:['recruiter','Recruiter overview'],about:['home','Overview'],projects:['work','Work'],profile:['profile','Profile','overview'],education:['profile','Education','overview'],internship:['profile','Experience','experience'],skills:['profile','Toolkit','skills'],certifications:['profile','Credentials','credentials'],activities:['profile','Beyond code','activities'],playground:['lab','Arcade'],contact:['contact','Contact']};
 let currentView='';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let motionDisabled=reducedMotion.matches;
@@ -1174,7 +1255,7 @@ async function animatedRoute(){
  const token=++routeSerial;
  for(const a of moving)a.cancel();
  const [view,label,tab]=routes[location.hash.startsWith("#projects/")?"projects":location.hash.slice(1)]||routes.about;
- if(location.hash==='#main'||motionDisabled||!document.body.animate){routeChanging=false;route();return}
+ if(view==='recruiter'||currentView==='recruiter'||location.hash==='#main'||motionDisabled||!document.body.animate){routeChanging=false;route();return}
  if(currentView==='work'&&view==='work'){routeChanging=false;route();return}
  const sub=view===currentView&&view==='profile';
  const order=sub?$$('[data-tab]').map(el=>el.dataset.tab):$$('[data-route]').map(el=>el.dataset.route);
@@ -1637,6 +1718,7 @@ function route(keepScroll=false){
  $$('[data-view]').forEach(e=>e.hidden=e.dataset.view!==view);
  $$('[data-route]').forEach(e=>e.dataset.route===view?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
 
+ syncBrief(view==='recruiter');
  document.title=label+' | '+profile.name;
  if(view==='profile'){
   $$('[data-panel]').forEach(e=>e.hidden=e.dataset.panel!==tab);
@@ -1663,7 +1745,7 @@ async function loadProjects(){
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),15000);
  try{const r=await fetch('/api/projects',{headers:{Accept:'application/json'},signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const result=await r.json();if(!Array.isArray(result))throw Error('Invalid result');projects=result.filter(p=>p&&typeof p==='object'&&p.title).map(normalize);projectState='ready';const select=$('#technologyFilter');select.replaceChildren(new Option('All technologies',''));[...new Set(projects.flatMap(p=>p.technologies))].sort().forEach(t=>select.add(new Option(t,t)));const featured=projects.find(p=>p.featured)||projects[0];if(featured){$('#homeProjectTitle').textContent=featured.title;const introText=featured.description.split('\n')[0];$('#homeProjectDesc').textContent=introText.length>180?introText.slice(0,177).replace(/\s+\S*$/,'')+'…':introText;}else{$('#homeProjectTitle').textContent='No projects published yet';$('#homeProjectDesc').textContent='Check back for future projects.';}}
  catch(e){projectState='error';projects=[];$('#homeProjectTitle').textContent='Project explorer';$('#homeProjectDesc').textContent='The live project service is currently unavailable.'}
- finally{clearTimeout(timeout);$('#projectList').setAttribute('aria-busy','false');renderProjects();}
+ finally{clearTimeout(timeout);$('#projectList').setAttribute('aria-busy','false');renderProjects();briefProjects();}
 }
 function renderProjects(){
  const list=$('#projectList'),count=$('#projectCount');list.replaceChildren();
@@ -2465,7 +2547,7 @@ function fadeCue(name){
  cueBuses.delete(name);
 }
 function cue(name){
- if(!soundOn||document.hidden)return;
+ if(!soundOn||document.hidden||currentView==='recruiter')return;
  fadeCue(name);
  const ctx=audioCtx,now=ctx.currentTime,bus=ctx.createGain();
  cueBuses.set(name,bus);
@@ -3004,13 +3086,74 @@ function mountUniverse(){
  change('AI');
 }
 mountUniverse();
+document.querySelector("#briefChat").onclick=()=>openDialog(document.querySelector("#askDialog"));
+const switchMode=$('#modeToggle');
+let cinematicRoute='#about';
+switchMode.onclick=()=>{
+ if(currentView==='recruiter')navigate(cinematicRoute);
+ else{
+  cinematicRoute=location.hash&&location.hash!=='#main'?location.hash:'#about';
+  navigate('#recruiter')
+ }
+};
+function syncBrief(active){
+ document.documentElement.classList.toggle('brief-on',active);
+ switchMode.classList.toggle("return-mode",active);
+ switchMode.querySelector('span').textContent=active?'Cinematic':'Recruiter';
+ switchMode.title=active?'Return to cinematic mode':'Open recruiter mode';
+ switchMode.setAttribute('aria-label',switchMode.title);
+ if(active)$('#briefTitle').focus({preventScroll:true});
+}
+function buildBrief(){
+ const actions=$('#briefActions');
+ for(const [i,label] of [[3,'Résumé ↗'],[0,'Email'],[2,'LinkedIn ↗'],[1,profile.contacts[1].text]]){
+  const a=link(label,profile.contacts[i].href,'');
+  if(i===0||i===1)a.removeAttribute('target');
+  actions.append(a)
+ }
+ const contributions=['Traced how web forms send user input to a server and how the interface updates when a response arrives.','Used Python and SQL to analyse datasets and identify patterns in mentored analytics projects.'];
+ profile.experience.forEach((exp,i)=>{
+  const row=node('article','brief-role');
+  row.append(node('h3','',exp.role+' · '+exp.company),node('small','',exp.meta[0]+' · Remote'),node('p','',contributions[i]||exp.description),link('Internship certificate ↗',exp.pdf,''));
+  $('#briefRoles').append(row)
+ });
+ for(const [group,tags] of [['AI & data','Python, SQL, Gemini API, Groq, RAG, Excel'],['Frontend','React, HTML5, CSS3, Vite'],['Backend','Node.js, Express.js, Socket.IO'],['Databases','PostgreSQL, MongoDB']]){
+  $('#briefSkills').append(node('dt','',group),node('dd','',tags))
+ }
+ for(const c of profile.certificates)$('#briefCerts').append(link(c.name+' · '+c.issuer+' ↗',c.pdf,''))
+}
+function briefProjects(){
+ const list=$('#briefProjects');list.replaceChildren();
+ const summaries={task:'Syncs tasks and dashboard counts across devices with React, Socket.IO and PostgreSQL.',insta:'Compares post formats from CSV data and uses Gemini to suggest a content plan.',blog:'Lets writers publish posts and readers manage their own comments.',weather:'Reports local weather in the terminal using Python and OpenWeatherMap.'};
+ const featured=projects.filter(p=>p.featured);
+ const pool=featured.length?featured:projects;
+ const picks=[...new Set([projects.find(p=>p.liveUrl),pool.find(p=>studyFor(p)?.id==='insta'),...pool,...projects].filter(Boolean))].slice(0,2);
+ for(const p of picks){
+  const study=studyFor(p),row=node('article','brief-card'),body=node('div',''),heading=node('h3',''),name=study?.name||p.title;
+  const href='#projects/'+slug(p),title=node('a','',name+' ↗');title.href=href;heading.append(title);
+  if(study){
+   const img=node('img','');img.src=shotPath(study,0);img.loading='lazy';img.alt=study.views[0];
+   row.append(img)
+  }else row.style.gridTemplateColumns='1fr';
+  body.append(heading,node('p','',summaries[study?.id]||p.description.split('\n')[0]));
+  if(p.liveUrl)body.append(link('Live demo ↗',p.liveUrl,''));
+  if(p.githubUrl)body.append(link('GitHub ↗',p.githubUrl,''));
+  row.append(body);list.append(row)
+ }
+ if(!picks.length){
+  list.textContent=projectState==='error'?'Projects could not load. ':'No projects available.';
+  if(projectState==='error'){const retry=node('button','outline-button','Retry');retry.onclick=loadProjects;list.append(retry)}
+ }
+}
+buildBrief();
+
 route();loadProjects();intro();if(currentView==="contact")enterInside();
 if(document.fonts?.ready)document.fonts.ready.then(navPosition);
 {
  const lumen=$('#lumen');
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget)lumen.classList.remove('lit')});
  let lightFrame=0;
- document.addEventListener('pointermove',e=>{if(motionDisabled||e.pointerType==='touch')return;const x=e.clientX,y=e.clientY;if(lightFrame)cancelAnimationFrame(lightFrame);lightFrame=requestAnimationFrame(()=>{lumen.classList.add('lit');lumen.style.transform='translate3d('+x+'px,'+y+'px,0)';lightFrame=0})});
+ document.addEventListener('pointermove',e=>{if(currentView==='recruiter'||motionDisabled||e.pointerType==='touch')return;const x=e.clientX,y=e.clientY;if(lightFrame)cancelAnimationFrame(lightFrame);lightFrame=requestAnimationFrame(()=>{lumen.classList.add('lit');lumen.style.transform='translate3d('+x+'px,'+y+'px,0)';lightFrame=0})});
  if(!motionDisabled&&typeof IntersectionObserver==='function'){
  const seen=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){seen.unobserve(entry.target);entry.target.animate([{opacity:.25,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)'})}}},{threshold:.12});
  $$('.home-project-line,.home-facts,.home-quick').forEach(e=>seen.observe(e));
